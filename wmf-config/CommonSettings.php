@@ -4552,10 +4552,6 @@ if ( $wmgUseWikiLambda ) {
 		'Q49619', 'Q49622', 'Q49625', 'Q49628', 'Q25337', 'Q7656', 'Q1541962', 'Q16211514', 'Q3533712', 'Q583619'
 	];
 	$wgWikiLambdaAbstractWikiAllowedLangs = [ 'en', 'fr', 'de', 'es', 'dag', 'ml', 'ig', 'ha' ];
-
-	// (T432849) Temporary config for moving fragment storage from memcached to mainstash
-	$wgWikiLambdaClientFragmentStoreBackend = 'mainstash';
-	$wgWikiLambdaAWFragmentStoreBackend = 'mainstash';
 }
 
 if ( $wmgUseWikistories ) {
