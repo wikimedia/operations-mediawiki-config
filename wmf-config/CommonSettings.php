@@ -2121,6 +2121,9 @@ if ( $wmgUseConfirmEdit ) {
 					return true;
 				} else {
 					$editorInterface = $_REQUEST['editorinterface'] ?? '';
+					if ( $editorInterface === 'translate' ) {
+						return true;
+					}
 					return $wgHCaptchaEnabledInMobileFrontend
 						&& $editorInterface === 'MobileFrontend-SourceEditor';
 				}
