@@ -381,4 +381,16 @@ class CirrusTest extends WgConfTestCase {
 			$this->assertEquals( $config[$key], $val );
 		}
 	}
+
+	public function testPoolCounterRuleRegex() {
+		$config = $this->loadCirrusConfig( 'production', 'enwiki', 'wiki' );
+		foreach ( $config['wgCirrusSearchPoolCounterRules'] as $rule ) {
+			foreach ( $rule['headers'] ?? [] as $header => $regex ) {
+				$this->assertNotFalse(
+					preg_match( $regex, "somestring" ),
+					"wgCirrusSearchPoolCounterRules has valid regex for ${rule['pool']}:$header"
+				);
+			}
+		}
+	}
 }

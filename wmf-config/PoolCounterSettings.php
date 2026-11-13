@@ -37,6 +37,15 @@ $wgPoolCounterConf = [
 		'workers' => 30,
 		'maxqueue' => 35,
 	],
+	// Trust ~>= D queries to commonswiki using mediasearch
+	// 55 nodes * 42 cpus, giving 20% of chi cores capacity to this bucket:
+	// 0.20 * 55 (nodes) * 48 (cpus) / 32 (shards) ~= 16
+	'CirrusSearch-Automated-MediaSearch' => [
+		'class' => 'PoolCounter_Client',
+		'timeout' => 5,
+		'workers' => 16,
+		'maxqueue' => 20,
+	],
 	// Super common and mostly fast
 	'CirrusSearch-Prefix' => [
 		'class' => 'PoolCounter_Client',
@@ -59,13 +68,6 @@ $wgPoolCounterConf = [
 		'workers' => 10,
 		'maxqueue' => 15,
 	],
-	// These should be very very fast
-	'CirrusSearch-NamespaceLookup' => [
-		'class' => 'PoolCounter_Client',
-		'timeout' => 5,
-		'workers' => 100,
-		'maxqueue' => 120,
-	],
 	// These are very expensive and incredibly common at more than 5M per hour
 	// before varnish caching. If the somehow the cache hit rate drops this
 	// protects the cluster
@@ -76,6 +78,13 @@ $wgPoolCounterConf = [
 		'timeout' => 5,
 		'workers' => 150,
 		'maxqueue' => 175,
+	],
+	// Search requests federated via the WDQS mwapi service (T442824)
+	'CirrusSearch-WDQS' => [
+		'class' => 'PoolCounter_Client',
+		'timeout' => 5,
+		'workers' => 5,
+		'maxqueue' => 10,
 	],
 	'FileRender' => [
 		'class' => 'PoolCounter_Client',

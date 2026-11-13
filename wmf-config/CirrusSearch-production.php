@@ -73,3 +73,85 @@ $wgCirrusSearchFullTextQueryBuilderProfiles['default_semantic'] = [
 		'score_mode' => 'max',
 	],
 ];
+
+$wgCirrusSearchPoolCounterRules = [
+	// T442824: search requests federated by WDQS (mwapi). First, so that
+	// their regex and deepcat queries also count against this pool.
+	// For WDQS mwapi queries hitting mw-api-int
+	[
+		'pool' => 'CirrusSearch-WDQS',
+		'headers' => [
+			'user-agent' => '/^Wikidata Query Service/',
+		],
+		// We identify internal requests by a missing 'x-trusted-request' header
+		'missing_headers' => [ 'x-trusted-request' ]
+	],
+	// For WDQS mwapi queries still going through the web-proxy
+	[
+		'pool' => 'CirrusSearch-WDQS',
+		'headers' => [
+			'user-agent' => '/^Wikidata Query Service/',
+			// Reserve this pool for WMF owned WDQS setups.
+			// This works because WDQS does go through the edge
+			// (via the web-proxy) to hit the search endpoint.
+			'x-trusted-request' => '/^A$/'
+		]
+	],
+	// Regex and deepcat are expensive, even for automated requests.
+	[ 'pool' => 'CirrusSearch-ExpensiveFullText', 'syntax' => [ 'deepcategory', 'regex' ] ],
+	// MediaSearch queries on commons with trust = D/F (T446550)
+	[
+		'pool' => 'CirrusSearch-Automated-MediaSearch',
+		'syntax' => [ 'mediasearch' ],
+		'headers' => [
+			'x-trusted-request' => '/^[DF]$/'
+		]
+	],
+	// MediaSearch queries on commons with trust = E, not a browser (T446550)
+	[
+		'pool' => 'CirrusSearch-Automated-MediaSearch',
+		'syntax' => [ 'mediasearch' ],
+		'headers' => [
+			'x-trusted-request' => '/^E$/'
+		],
+		'missing_headers' => [ 'x-is-browser' ]
+	],
+	// MediaSearch queries on commons with trust = E, x-is-browser <= 30 (T446550)
+	[
+		'pool' => 'CirrusSearch-Automated-MediaSearch',
+		'syntax' => [ 'mediasearch' ],
+		'headers' => [
+			'x-trusted-request' => '/^E$/',
+			'x-is-browser' => '/^(-[0-9]+|[0-9]|[12][0-9]|30)$/'
+
+		],
+	],
+	// T405482: deep web scraping, web requests without cookies.
+	[
+		'pool' => 'CirrusSearch-Automated',
+		'entry_point' => [ 'index' ],
+		'missing_headers' => [ 'cookie' ],
+		'headers' => [
+			// E & F includes most logged-out traffic
+			// D is for bots that identify with a compliant UA and are thus rate-limited
+			'x-trusted-request' => '/^[EF]$/'
+		],
+		'min_depth' => 100,
+	],
+	// Public cloud clients, replaces wgCirrusSearchAutomationHeaderRegexes.
+	[
+		'pool' => 'CirrusSearch-Automated',
+		'headers' => [
+			'x-provenance' => '/(?i)(^|;)(cloud=|datacenter=true)/',
+			// E & F includes most logged-out traffic
+			// D is for bots that identify with a compliant UA and are thus rate-limited
+			'x-trusted-request' => '/^[EF]$/'
+		]
+	],
+	// Deep pagination is expensive.
+	[ 'pool' => 'CirrusSearch-ExpensiveFullText', 'min_depth' => 1000 ],
+	[ 'pool' => 'CirrusSearch-Prefix', 'syntax' => [ 'prefix', 'wikibase_prefix' ] ],
+	[ 'pool' => 'CirrusSearch-MoreLike', 'syntax' => [ 'more_like' ] ],
+	[ 'pool' => 'CirrusSearch-Semantic', 'syntax' => [ 'semantic' ] ],
+	// No match: CirrusSearch-Search.
+];
