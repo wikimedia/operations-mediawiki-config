@@ -3997,33 +3997,6 @@ return [
 	'testwikidatawiki' => 1500,
 ],
 
-'wmgUsePersonalDashboard' => [
-	'default' => false, // NOTE: do not enable without OK from Moderator Tools team
-
-	// T403982
-	'testwiki' => true,
-	'test2wiki' => true,
-
-	// T417665
-	'idwiki' => true,
-	'simplewiki' => true,
-	'thwiki' => true,
-	'trwiki' => true,
-
-	// T418367
-	'enwiki' => true,
-
-	// T444355
-	'arwiki' => true,
-	'bnwiki' => true,
-	'cswiki' => true,
-	'eswiki' => true,
-	'frwiki' => true,
-	'ptwiki' => true,
-	'viwiki' => true,
-	'zhwiki' => true,
-],
-
 'wgPersonalDashboardDeveloperSetup' => [
 	'default' => false, // NOTE: do not enable without OK from Moderator Tools team
 

@@ -4758,8 +4758,13 @@ if ( $wmgUseSearchVue ) {
 	wfLoadExtension( 'SearchVue' );
 }
 
-// T403982
-if ( $wmgUsePersonalDashboard ) {
+// T445894: PersonalDashboard is a platform that should be loaded anywhere
+// integrating extensions using it are enabled. Any new extension needing
+// it should add their $wmgUse variable to the list below.
+if ( $wmgUseModeratorToolkit ||
+	// GrowthExperiments only needs PD for Special:Home.
+	( $wmgUseGrowthExperiments && ( $wgGEHomeEnabled || $wgGEHomeBetaFeatureEnabled ) )
+) {
 	wfLoadExtension( 'PersonalDashboard' );
 }
 

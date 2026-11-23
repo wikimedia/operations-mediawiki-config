@@ -995,12 +995,6 @@ function wmfGetOverrideSettings() {
 			'default' => true,
 		],
 
-		'wmgUsePersonalDashboard' => [
-			// T444353
-			'default' => true,
-			'lockeddown' => false,
-		],
-
 		'-wgPersonalDashboardDeveloperSetup' => [
 			'default' => false,
 
