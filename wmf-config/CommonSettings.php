@@ -2595,9 +2595,15 @@ if ( $wmgUseCentralNotice ) {
 	// retroactively as the cookie value now has a create date and reason.
 	// 'close' duration is used for the banner X button
 	// 'donate' duration is used for cookie set on Thank You page
+	// As of 2026 we have introduced a new donate-recur reason and
+	// reduced the donate reason to 90 days. The special donate-dr reason
+	// is available for Donor Relations to provide to someone who specifically
+	// requests not to see any banners for a longer time.
 	$wgNoticeCookieDurations = [
 		'close' => 604800, // 1 week
-		'donate' => 21600000, // 250 days
+		'donate' => 7776000, // 90 days
+		'donate-recur' => 10368000, // 120 days
+		'donate-dr' => 21600000, // 250 days
 	];
 
 	// T18821
