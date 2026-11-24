@@ -92,6 +92,14 @@ $wikibaseEntityUsageExtension1 = [
 	'eowiki',
 	'fiwiki',
 	'idwiki',
+	'itwiki',
+	'nlwiki',
+	'nowiki',
+	'plwiki',
+	'ptwiki',
+	'svwiki',
+	'thwiki',
+	'trwiki',
 
 	// s3 wikis
 	'mediawikiwiki',
