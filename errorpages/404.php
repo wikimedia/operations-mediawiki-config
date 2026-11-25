@@ -55,12 +55,24 @@ em { font-style: normal; word-break: break-all; }
 .search input:focus { outline: 0; border-color: #36c; box-shadow: inset 0 0 0 1px #36c; }
 .search button { height: 32px; padding: 0 12px; border: 1px solid #a2a9b1; border-left: 0; border-radius: 0 2px 2px 0; background: #f8f9fa; font: inherit; font-weight: bold; color: #202122; cursor: pointer; }
 .home { font-weight: bold; }
+.app { display: none; box-sizing: border-box; width: 100%; padding: 16px; background: #f8f9fa; text-align: left; }
+/* Phones only. Detect in CSS, not by User-Agent, because the response is cached. */
+@media (max-width: 639px) and (pointer: coarse) {
+  .app { display: block; }
+}
+.app img { display: block; margin-bottom: 8px; border-radius: 4px; }
+.app h2 { font-size: 16px; line-height: 24px; }
+.app p { color: #54595d; }
+.app .download { display: block; margin-top: 8px; padding: 6px 12px; border-radius: 2px; background: #36c; color: #fff; font-weight: bold; text-align: center; }
+.app .download:hover { background: #3056a9; text-decoration: none; }
 @media (prefers-color-scheme: dark) {
   body { background: #101418; color: #eaecf0; }
   a { color: #88a3e8; }
   .search input { background: #101418; border-color: #72777d; }
   .search button { background: #27292d; border-color: #72777d; color: #eaecf0; }
   #wmfLogo { filter: invert(1) hue-rotate(180deg); }
+  .app { background: #202122; }
+  .app p { color: #a2a9b1; }
 }
 </style>
 <meta name="color-scheme" content="light dark">
@@ -110,6 +122,14 @@ window.addEventListener( 'load', function () {
 <a class="home" href="/">Go back home</a>
 <?php } ?>
 <a href="https://wikimediafoundation.org/"><img id="wmfLogo" src="https://www.wikimedia.org/static/images/wmf.png" srcset="https://www.wikimedia.org/static/images/wmf-2x.png 2x" alt="Wikimedia Foundation" width="86" height="86"></a>
+<?php if ( $isWikipedia ) { ?>
+<div class="app">
+<img src="/static/apple-touch/wikipedia.png" alt="" width="40" height="40">
+<h2>Get the Wikipedia app</h2>
+<p>Save articles, sync reading lists, customize your reading experience.</p>
+<a class="download" href="https://en.wikipedia.org/wiki/Special:MobileAppRedirect?wprov=nfaw1">Download</a>
+</div>
+<?php } ?>
 </div>
 </html>
 <!-- 404.php -->
