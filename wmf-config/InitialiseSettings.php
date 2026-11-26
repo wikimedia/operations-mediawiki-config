@@ -13906,6 +13906,7 @@ return [
 'wmgWikibaseTmpHCaptchaIntegration' => [
 	'default' => false,
 	'testwikidatawiki' => true, // T440845
+	'wikidatawiki' => true, // T445971
 ],
 
 // T421850 - prototype displaying links to WikiProjects on Item pages
