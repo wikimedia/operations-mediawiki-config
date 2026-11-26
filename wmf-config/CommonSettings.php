@@ -39,7 +39,6 @@
 use MediaWiki\Auth\AbstractPreAuthenticationProvider;
 use MediaWiki\Auth\LocalPasswordPrimaryAuthenticationProvider;
 use MediaWiki\Content\FallbackContentHandler;
-use MediaWiki\Context\RequestContext;
 use MediaWiki\Extension\ApiFeatureUsage\ApiFeatureUsageQueryEngineElastica;
 use MediaWiki\Extension\CentralAuth\RCFeed\IRCColourfulCARCFeedFormatter;
 use MediaWiki\Extension\CentralAuth\User\CentralAuthUser;
@@ -2038,19 +2037,17 @@ if ( $wmgUseConfirmEdit ) {
 
 		// Badlogin trigger should be triggered even on non-SUL wikis
 		// where we don't have any CAPTCHAs for edits or account creations
-		if ( $wmgEnableHCaptchaForBadLogin ) {
-			$wgCaptchaTriggers['badlogin'] = [
-				'trigger' => true,
-				'class' => 'HCaptcha',
-				'config' => [
-					'HCaptchaSiteKey' => '716e319a-3794-4c7a-a11e-180c2f481cb2',
-				],
-			];
-			// Required for the badlogin hCaptcha to verify correctly on Special:UserLogin:
-			// loginattempt must resolve to the same CAPTCHA class and SiteKey as badlogin.
-			// trigger:false keeps the loginattempt trigger itself disabled.
-			$wgCaptchaTriggers['loginattempt'] = [ 'trigger' => false ] + $wgCaptchaTriggers['badlogin'];
-		}
+		$wgCaptchaTriggers['badlogin'] = [
+			'trigger' => true,
+			'class' => 'HCaptcha',
+			'config' => [
+				'HCaptchaSiteKey' => '716e319a-3794-4c7a-a11e-180c2f481cb2',
+			],
+		];
+		// Required for the badlogin hCaptcha to verify correctly on Special:UserLogin:
+		// loginattempt must resolve to the same CAPTCHA class and SiteKey as badlogin.
+		// trigger:false keeps the loginattempt trigger itself disabled.
+		$wgCaptchaTriggers['loginattempt'] = [ 'trigger' => false ] + $wgCaptchaTriggers['badlogin'];
 	}
 
 	if ( $wmgEnableCaptcha ) {
@@ -2091,56 +2088,12 @@ if ( $wmgUseConfirmEdit ) {
 			// SiteKey for tools on Toolforge that edit through the API
 			$hCaptchaToolforgeSiteKey = '898a04de-820c-40d4-95c2-426ebd509dac';
 
-			/**
-			 * If the main request is an API request that edits a page, returns whether
-			 * a hCaptcha token should be required to make the edit.
-			 */
-			$doesEditApiInterfaceSupportHCaptcha = static function () use (
-				$wgHCaptchaEnabledInMobileFrontend,
-				$wmgEnableHCaptchaForAllAPIEdits,
-				$wgDBname
-			): bool {
-				$request = RequestContext::getMain()->getRequest();
-				if (
-					$wmgEnableHCaptchaForAllAPIEdits &&
-					(
-						$wgDBname === 'testwiki' ||
-						strpos( $request->getHeader( 'User-Agent' ), "WikipediaApp/" ) !== 0
-					)
-				) {
-					return true;
-				}
-				// $_REQUEST used intentionally as this is used in places where the
-				// main request will have had the action updated to 'edit'
-				$action = $_REQUEST['action'] ?? '';
-				if ( $action === 'visualeditoredit' ) {
-					return true;
-				} elseif (
-					$action === 'discussiontoolsedit' &&
-					strpos( $request->getHeader( 'User-Agent' ), "WikipediaApp/" ) !== 0
-				) {
-					// Skipped for mobile apps while they do not support hCaptcha for DiscussionTools
-					return true;
-				} else {
-					$editorInterface = $_REQUEST['editorinterface'] ?? '';
-					if ( $editorInterface === 'translate' ) {
-						return true;
-					}
-					return $wgHCaptchaEnabledInMobileFrontend
-						&& $editorInterface === 'MobileFrontend-SourceEditor';
-				}
-			};
-
 			// Explicitly always use hCaptcha for account creation when the hCaptcha is enabled. Because we use a
 			// mode which challenges only a very few users, it should not disrupt the account creation flow for
 			// nearly all new users.
 			$wgCaptchaTriggers['createaccount'] = [
 				'trigger' => true,
-				// If this is an API context, use the FancyCaptcha class for now, as mobile apps
-				// do not yet support hCaptcha (T379190)
-				'class' => ( defined( 'MW_API' ) || defined( 'MW_REST_API' ) ) ?
-					'FancyCaptcha' :
-					'HCaptcha',
+				'class' => 'HCaptcha',
 				'config' => [
 					'HCaptchaSiteKey' => $hCaptchaAccountCreationSiteKey,
 					'HCaptchaAdditionalValidSiteKeys' => [
@@ -2149,123 +2102,40 @@ if ( $wmgUseConfirmEdit ) {
 					],
 				],
 			];
-			if ( $wmgEnableHCaptchaAccountCreationAPI ) {
-				// Unconditionally enable hCaptcha on web and API requests to support
-				// mobile apps integration testing (T405107)
-				$wgCaptchaTriggers['createaccount'] = [
-					'trigger' => true,
-					'class' => 'HCaptcha',
-					'config' => [
-						'HCaptchaSiteKey' => $hCaptchaAccountCreationSiteKey,
-						'HCaptchaAdditionalValidSiteKeys' => [
-							$hCaptchaWikipediaIOSSiteKey,
-							$hCaptchaWikipediaAndroidSiteKey,
-						],
-					],
-				];
-			}
 
 			// T405586 - Enable for the `edit` and `create` ConfirmEdit triggers
-			if ( $wmgEnableHCaptchaEditing ) {
-				$wgCaptchaTriggers['edit'] = [
-					'trigger' => true,
-					'class' => 'HCaptcha',
-					'config' => [
-						'HCaptchaSiteKey' => $hCaptchaEditSiteKey,
-						'HCaptchaAlwaysChallengeSiteKey' => $hCaptchaAlwaysChallengeSiteKey,
-						'HCaptchaAdditionalValidSiteKeys' => [
-							$hCaptchaWikipediaIOSSiteKey,
-							$hCaptchaWikipediaAndroidSiteKey,
-							$hCaptchaToolforgeSiteKey,
-						],
+			$wgCaptchaTriggers['edit'] = [
+				'trigger' => true,
+				'class' => 'HCaptcha',
+				'config' => [
+					'HCaptchaSiteKey' => $hCaptchaEditSiteKey,
+					'HCaptchaAlwaysChallengeSiteKey' => $hCaptchaAlwaysChallengeSiteKey,
+					'HCaptchaAdditionalValidSiteKeys' => [
+						$hCaptchaWikipediaIOSSiteKey,
+						$hCaptchaWikipediaAndroidSiteKey,
+						$hCaptchaToolforgeSiteKey,
 					],
-				];
-				$wgCaptchaTriggers['create'] = [
-					'trigger' => true,
-					'class' => 'HCaptcha',
-					'config' => [
-						'HCaptchaSiteKey' => $hCaptchaEditSiteKey,
-						'HCaptchaAlwaysChallengeSiteKey' => $hCaptchaAlwaysChallengeSiteKey,
-						'HCaptchaAdditionalValidSiteKeys' => [
-							$hCaptchaWikipediaIOSSiteKey,
-							$hCaptchaWikipediaAndroidSiteKey,
-							$hCaptchaToolforgeSiteKey,
-						],
-					],
-				];
-				// Disable the 'addurl' trigger: the 'edit' and 'create' triggers above already cover
-				// every edit with the passive SiteKey, and hCaptcha's risk model decides whether to
-				// issue a visible challenge.
-				$wgCaptchaTriggers['addurl'] = false;
+				],
+			];
+			$wgCaptchaTriggers['create'] = $wgCaptchaTriggers['edit'];
+			// Disable the 'addurl' trigger: the 'edit' and 'create' triggers above already cover
+			// every edit with the passive SiteKey, and hCaptcha's risk model decides whether to
+			// issue a visible challenge.
+			$wgCaptchaTriggers['addurl'] = false;
 
-				$wgHooks['ConfirmEditTriggersCaptcha'][] = static function ( $action, $title, &$result ) use (
-					&$wgHCaptchaEnabledInMobileFrontend,
-					$doesEditApiInterfaceSupportHCaptcha
-				) {
-					$services = MediaWikiServices::getInstance();
-					$simpleCaptcha = $services->get( 'ConfirmEditCaptchaFactory' )->getGlobalInstance( $action );
-					// T404204 - Check hCaptcha availability once, reuse below.
-					$isHCaptcha = $simpleCaptcha instanceof \MediaWiki\Extension\ConfirmEdit\hCaptcha\HCaptcha;
-					$hCaptchaAvailable = $isHCaptcha
-						&& $services->getService( 'HCaptchaEnterpriseHealthChecker' )->isAvailable();
-					if ( $isHCaptcha && !$hCaptchaAvailable ) {
-						LoggerFactory::getInstance( 'captcha' )->warning(
-							'hCaptcha is unavailable, setting ConfirmEditTriggersCaptcha to false'
-						);
-						$result = false;
-					}
-					if ( in_array( $action, [ 'edit', 'create' ] ) && ( defined( 'MW_API' ) || defined( 'MW_REST_API' ) ) ) {
-						$isApprovedInterface = $doesEditApiInterfaceSupportHCaptcha();
+			// T426126 - Enable hCaptcha for the UploadWizard publish phase.
+			$wgCaptchaTriggers['uploadwizard-publish'] = [
+				'trigger' => true,
+				'class' => 'HCaptcha',
+				'config' => [
+					'HCaptchaSiteKey' => '18bcb68a-96d8-455c-a9cc-1db244a05056',
+					'HCaptchaAlwaysChallengeSiteKey' => $hCaptchaAlwaysChallengeSiteKey,
+				],
+			];
 
-						if ( !$isApprovedInterface || !$hCaptchaAvailable ) {
-							// Most API edit interfaces don't support hCaptcha yet.
-							// AbuseFilter's "showcaptcha" consequence can still
-							// override this, but will use FancyCaptcha.
-							$result = false;
-
-							if ( !$hCaptchaAvailable ) {
-								// Reset the flag, so that the frontend code does not
-								// try to load hCaptcha support while the healthcheck
-								// causes it to be disabled in the backend.
-								$wgHCaptchaEnabledInMobileFrontend = false;
-							}
-						}
-					}
-				};
-			}
-
-			// Enable hCaptcha for the UploadWizard publish phase.
-			if ( $wmgEnableHCaptchaUploadWizard ) {
-				$wgCaptchaTriggers['uploadwizard-publish'] = [
-					'trigger' => true,
-					'class' => 'HCaptcha',
-					'config' => [
-						'HCaptchaSiteKey' => '18bcb68a-96d8-455c-a9cc-1db244a05056',
-						'HCaptchaAlwaysChallengeSiteKey' => $hCaptchaAlwaysChallengeSiteKey,
-					],
-				];
-			}
-
-			$wgHooks['ConfirmEditCaptchaClass'][] = static function ( $action, &$className ) use (
-				&$wgHCaptchaEnabledInMobileFrontend,
-				$doesEditApiInterfaceSupportHCaptcha
-			) {
-				if ( in_array( $action, [ 'edit', 'create' ] ) && ( defined( 'MW_API' ) || defined( 'MW_REST_API' ) ) ) {
-					// Default to FancyCaptcha for API edits, since most API edit
-					// interfaces don't support hCaptcha yet (T419572).
-					$className = 'FancyCaptcha';
-
-					// Allow hCaptcha for interfaces which support it. Don't return early
-					// so the T404204 failover check below can still run.
-					if ( $doesEditApiInterfaceSupportHCaptcha() ) {
-						$className = 'HCaptcha';
-					}
-
-					// Let this fall though to the HCaptchaEnterpriseHealthChecker block,
-					// so that we can fall back to FancyCaptcha if HCaptcha is not available.
-				}
-
-				// T404204 - Automatic failover in event of hCaptcha service being unavailable
+			$wgHooks['ConfirmEditCaptchaClass'][] = static function ( $action, &$className ) {
+				// T404204 - Automatic failover in event of hCaptcha service being unavailable.
+				// This covers API edits too: they get a FancyCaptcha until hCaptcha is back.
 				$services = MediaWikiServices::getInstance();
 				if ( $className === 'HCaptcha' && $services->hasService( 'HCaptchaEnterpriseHealthChecker' ) ) {
 					$healthChecker = $services->getService( 'HCaptchaEnterpriseHealthChecker' );
@@ -2274,9 +2144,6 @@ if ( $wmgUseConfirmEdit ) {
 							'hCaptcha is unavailable, falling back to FancyCaptcha'
 						);
 
-						// Reset the flag, so that the frontend code does not try to load hCaptcha
-						// support while the healthcheck causes it to be disabled in the backend.
-						$wgHCaptchaEnabledInMobileFrontend = false;
 						$className = 'FancyCaptcha';
 					}
 				}
@@ -2304,22 +2171,6 @@ if ( $wmgUseConfirmEdit ) {
 					'HCaptchaSiteKey' => '4a46bcd0-5afc-4110-b100-56480bb0a326',
 				];
 			}
-		}
-
-		// For API requests where the interface lacks support for CAPTCHAs, prevent AbuseFilter's
-		// showcaptcha action from taking effect. The API requests targetted by this exemption are
-		// edits to structured data for files, using the WikibaseMediaInfo extension. Practically
-		// speaking, this means edits to structured data on Wikimedia Commons.
-		if ( $wmgUseWikibaseMediaInfo ) {
-			$wgHooks['ConfirmEditBeforeForceShowCaptcha'][] = static function ( $userIdentity, string $action ) {
-				if ( in_array( $action, [ 'edit', 'create' ] ) && ( defined( 'MW_API' ) || defined( 'MW_REST_API' ) ) ) {
-					$action = RequestContext::getMain()->getRequest()->getRawVal( 'action' );
-					if ( $action === 'wbsetclaim' ) {
-						return false;
-					}
-				}
-				return true;
-			};
 		}
 	}
 }

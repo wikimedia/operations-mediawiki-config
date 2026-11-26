@@ -3815,27 +3815,6 @@ return [
 'wgHCaptchaEnabledInMobileFrontend' => [
 	'default' => true, // T425940
 ],
-'wmgEnableHCaptchaEditing' => [
-	'default' => true, // T425354
-],
-'wmgEnableHCaptchaUploadWizard' => [
-	'default' => true, // T426126
-],
-'wmgEnableHCaptchaAccountCreationAPI' => [
-	'default' => true, // T426050
-],
-'wmgEnableHCaptchaForBadLogin' => [
-	'default' => true,
-],
-'wmgEnableHCaptchaForAllAPIEdits' => [
-	'default' => false,
-	// T444470
-	'testwiki' => true,
-	// T444509
-	'frwiki' => true,
-	// T440845
-	'testwikidatawiki' => true,
-],
 
 'wgSkipCaptchaMinimumEditCount' => [
 	'default' => 10,
@@ -13904,8 +13883,7 @@ return [
 ],
 
 'wmgWikibaseTmpHCaptchaIntegration' => [
-	'default' => false,
-	'testwikidatawiki' => true, // T440845
+	'default' => true, // T430520
 ],
 
 // T421850 - prototype displaying links to WikiProjects on Item pages

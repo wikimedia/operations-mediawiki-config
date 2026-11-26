@@ -256,39 +256,6 @@ if ( $wmgUseWikibaseRepo ) {
 	}
 
 	if ( $wgDBname === 'wikidatawiki' || $wgDBname === 'testwikidatawiki' ) {
-		// Don't try to let users answer captchas if they try to add links
-		// on either Item or Property pages. T86453
-		$wgCaptchaTriggersOnNamespace[NS_MAIN]['addurl'] = false;
-		$wgCaptchaTriggersOnNamespace[WB_NS_PROPERTY]['addurl'] = false;
-
-		// T426829: Wikibase entity editors (Special:NewItem, on-page JS UI,
-		// wbeditentity API) and the EntitySchema editor don't render an
-		// hCaptcha widget, so any captcha triggered via
-		// EditFilterMergedContent is unsolvable. Disable the edit/create
-		// triggers on the affected namespaces. NS_ENTITYSCHEMA_JSON (640)
-		// is defined by the EntitySchema extension's namespace registration
-		// and isn't available yet at config-load time, so use the literal id.
-		if ( $wmgEnableHCaptchaEditing ) {
-			$wmgWikibaseCaptchaExemptNamespaces = [ NS_MAIN, WB_NS_PROPERTY, WB_NS_LEXEME, 640 ];
-			foreach ( $wmgWikibaseCaptchaExemptNamespaces as $wmgWikibaseCaptchaExemptNs ) {
-				$wgCaptchaTriggersOnNamespace[$wmgWikibaseCaptchaExemptNs]['edit'] = false;
-				$wgCaptchaTriggersOnNamespace[$wmgWikibaseCaptchaExemptNs]['create'] = false;
-			}
-			// T440832, T443420: With the Wikibase hCaptcha flag on (Beta and testwikidatawiki),
-			// Special:NewItem, Special:NewProperty, the Special:Set* pages, the classic entity UI,
-			// wbui2025 and termbox render the widget, so stop exempting item/property creation and
-			// edits. Lexeme and EntitySchema stay exempt.
-			if ( !empty( $wmgWikibaseTmpHCaptchaIntegration ) ) {
-				unset(
-					$wgCaptchaTriggersOnNamespace[NS_MAIN]['edit'],
-					$wgCaptchaTriggersOnNamespace[NS_MAIN]['create'],
-					$wgCaptchaTriggersOnNamespace[WB_NS_PROPERTY]['edit'],
-					$wgCaptchaTriggersOnNamespace[WB_NS_PROPERTY]['create']
-				);
-			}
-			unset( $wmgWikibaseCaptchaExemptNamespaces, $wmgWikibaseCaptchaExemptNs );
-		}
-
 		// T53637 and T48953
 		$wgGroupPermissions['*']['property-create'] = ( $wgDBname === 'testwikidatawiki' );
 	}
