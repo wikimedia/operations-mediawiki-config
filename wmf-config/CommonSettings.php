@@ -4783,7 +4783,9 @@ if ( $wmgUseCommunityRequests ) {
 			'db' => false,
 		];
 
+		// T408160
 		$wgDefaultUserOptions['usemachinetranslation'] = 1;
+		$wgCommunityRequestsAnonMachineTranslationEnabled = true;
 	}
 }
 
