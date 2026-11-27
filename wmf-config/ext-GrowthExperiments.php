@@ -859,19 +859,19 @@ return [
 'wgGEHomeEnabled' => [
 	'default' => false,
 	'testwiki' => true,
+	'bnwiki' => true,
+	'cswiki' => true,
 	'arwiki' => true,
 	'frwiki' => true,
+	'ptwiki' => true,
 	'viwiki' => true,
 ],
 
 'wgGEHomeBetaFeatureEnabled' => [
 	'default' => false,
 	'test2wiki' => true,
-	'bnwiki' => true,
-	'cswiki' => true,
 	'enwiki' => true,
 	'eswiki' => true,
-	'ptwiki' => true,
 	'zhwiki' => true,
 ],
 
