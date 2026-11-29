@@ -10367,13 +10367,12 @@ return [
 ],
 
 'wgULSLanguageSelectorV2SupportedSkins' => [
-	// T439707
-	'default' => [ 'minerva', 'vector-2022' ],
-	// T439715: Timeless, first on testwiki and mediawiki.org
+	// T439707, T439715
+	'default' => [ 'minerva', 'vector-2022', 'timeless' ],
 	// T439718: MonoBook and Vector legacy, first on testwiki and mediawiki.org
 	// T439851: Modern and Cologne Blue, first on testwiki and mediawiki.org
-	'+testwiki' => [ 'timeless', 'monobook', 'vector', 'modern', 'cologneblue' ],
-	'+mediawikiwiki' => [ 'timeless', 'monobook', 'vector', 'modern', 'cologneblue' ],
+	'+testwiki' => [ 'monobook', 'vector', 'modern', 'cologneblue' ],
+	'+mediawikiwiki' => [ 'monobook', 'vector', 'modern', 'cologneblue' ],
 ],
 
 'wgInterlanguageLinkCodeMap' => [
