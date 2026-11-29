@@ -10331,11 +10331,8 @@ return [
 ],
 
 'wgULSLanguageSelectorV2SupportedSkins' => [
-	// T439707, T439715, T439718
-	'default' => [ 'minerva', 'vector-2022', 'timeless', 'monobook', 'vector' ],
-	// T439851: Modern and Cologne Blue, first on testwiki and mediawiki.org
-	'+testwiki' => [ 'modern', 'cologneblue' ],
-	'+mediawikiwiki' => [ 'modern', 'cologneblue' ],
+	// T439707, T439715, T439718, T439851
+	'default' => [ 'minerva', 'vector-2022', 'timeless', 'monobook', 'vector', 'modern', 'cologneblue' ],
 ],
 
 'wgInterlanguageLinkCodeMap' => [
