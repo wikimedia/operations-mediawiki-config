@@ -10348,11 +10348,10 @@ return [
 
 'wgULSLanguageSelectorV2SupportedSkins' => [
 	// T439707, T439715, T439718
-	'default' => [ 'minerva', 'vector-2022', 'timeless', 'monobook' ],
-	// T439718: Vector legacy, first on testwiki and mediawiki.org
+	'default' => [ 'minerva', 'vector-2022', 'timeless', 'monobook', 'vector' ],
 	// T439851: Modern and Cologne Blue, first on testwiki and mediawiki.org
-	'+testwiki' => [ 'vector', 'modern', 'cologneblue' ],
-	'+mediawikiwiki' => [ 'vector', 'modern', 'cologneblue' ],
+	'+testwiki' => [ 'modern', 'cologneblue' ],
+	'+mediawikiwiki' => [ 'modern', 'cologneblue' ],
 ],
 
 'wgInterlanguageLinkCodeMap' => [
