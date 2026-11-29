@@ -936,6 +936,7 @@ return [
 		],
 		'templateeditor' => [ 'templateeditor' => true, ], // T198056
 		'sysop' => [ 'templateeditor' => true ],
+		'flood' => [ 'bot' => true ], // T446481
 	],
 	// T7033
 	'+enwiktionary' => [
@@ -4100,7 +4101,7 @@ return [
 			'patroller', // T222008
 			'confirmed', // T386313
 		],
-		'bureaucrat' => [ 'patroller' ],
+		'bureaucrat' => [ 'patroller', 'flood' ], // T446481
 	],
 	'+enwiktionary' => [
 		'sysop' => [
@@ -5616,11 +5617,12 @@ return [
 	'+enwikivoyage' => [
 		'sysop' => [
 			'autopatrolled',
+			'flood', // T446481
 			'templateeditor',
 			'patroller', // T222008
 			'confirmed', // T386313
 		],
-		'bureaucrat' => [ 'sysop', 'patroller' ],
+		'bureaucrat' => [ 'sysop', 'patroller', 'flood' ], // T446481
 	],
 	'+enwikiversity' => [
 		'sysop' => [
@@ -6416,6 +6418,7 @@ return [
 	'sourceswiki' => [ 'sysop' => [ 'flood' ] ], // T193350
 	'eswikibooks' => [ 'sysop' => [ 'flood' ] ], // T111455
 	'enwikisource' => [ 'sysop' => [ 'flood' ] ], // T38863
+	'enwikivoyage' => [ 'sysop' => [ 'flood' ] ], // T446481
 	'eswiki' => [ 'sysop' => [ 'flood' ] ], // T50682
 	'itwikibooks' => [ 'sysop' => [ 'flood' ] ], // T41569
 	'itwikisource' => [ 'sysop' => [ 'flood' ] ], // T38600
@@ -6451,6 +6454,7 @@ return [
 	'enwikiquote' => [ 'flood' => [ 'flood' ] ], // T351250
 	'enwikisource' => [ 'sysop' => [ 'flood' ] ], // T38863
 	'enwikiversity' => [ 'flood' => [ 'flood' ], ], // T426882
+	'enwikivoyage' => [ 'flood' => [ 'flood' ] ], // T446481
 	'eswiki' => [ 'sysop' => [ 'flood' ] ], // T50682
 	'eswikibooks' => [ 'sysop' => [ 'flood' ] ], // T111455
 	'frwiktionary' => [ 'botadmin' => [ 'botadmin' ] ],
