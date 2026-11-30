@@ -6418,7 +6418,10 @@ return [
 	'sourceswiki' => [ 'sysop' => [ 'flood' ] ], // T193350
 	'eswikibooks' => [ 'sysop' => [ 'flood' ] ], // T111455
 	'enwikisource' => [ 'sysop' => [ 'flood' ] ], // T38863
-	'enwikivoyage' => [ 'sysop' => [ 'flood' ] ], // T446481
+	'enwikivoyage' => [
+		'sysop' => [ 'flood' ], // T446481
+		'templateeditor' => [ 'flood' ], // T446481
+	],
 	'eswiki' => [ 'sysop' => [ 'flood' ] ], // T50682
 	'itwikibooks' => [ 'sysop' => [ 'flood' ] ], // T41569
 	'itwikisource' => [ 'sysop' => [ 'flood' ] ], // T38600
