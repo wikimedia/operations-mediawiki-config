@@ -1519,6 +1519,9 @@ if ( $wmgUseTimedMediaHandler ) {
 
 	// Chunked videos
 	$wgEnabledTranscodeSet['3x1080p.vp9.mpd'] = true;
+	if ( $wgDBname === 'testwiki' ) {
+		$wgEnabledTranscodeSet['3x1080p.vp9.fmp4.mpd'] = true;
+	}
 
 	// tmh1/2 have 12 cores and need lots of shared memory
 	// for ffmpeg, which mmaps large input files
