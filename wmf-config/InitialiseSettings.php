@@ -2997,6 +2997,7 @@ return [
 	'dewikiquote' => true, // T12290
 	'dewikiversity' => true,
 	'dewiktionary' => true, // T6542
+	'enwikibooks' => true, // T446635
 	'enwikisource' => true, // T7475
 	'enwikivoyage' => true, // T45908
 	'enwiktionary' => true, // T9248
