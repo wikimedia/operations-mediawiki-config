@@ -2088,6 +2088,8 @@ if ( $wmgUseConfirmEdit ) {
 			$hCaptchaWikipediaIOSSiteKey = '083c7bd2-eef0-423a-98ca-db1e0d4cbbae';
 			// SiteKey for the Wikipedia Android App
 			$hCaptchaWikipediaAndroidSiteKey = 'e11698d6-51ca-4980-875c-72309c6678cc';
+			// SiteKey for tools on Toolforge that edit through the API
+			$hCaptchaToolforgeSiteKey = '898a04de-820c-40d4-95c2-426ebd509dac';
 
 			/**
 			 * If the main request is an API request that edits a page, returns whether
@@ -2174,6 +2176,7 @@ if ( $wmgUseConfirmEdit ) {
 						'HCaptchaAdditionalValidSiteKeys' => [
 							$hCaptchaWikipediaIOSSiteKey,
 							$hCaptchaWikipediaAndroidSiteKey,
+							$hCaptchaToolforgeSiteKey,
 						],
 					],
 				];
@@ -2186,6 +2189,7 @@ if ( $wmgUseConfirmEdit ) {
 						'HCaptchaAdditionalValidSiteKeys' => [
 							$hCaptchaWikipediaIOSSiteKey,
 							$hCaptchaWikipediaAndroidSiteKey,
+							$hCaptchaToolforgeSiteKey,
 						],
 					],
 				];
@@ -2283,6 +2287,7 @@ if ( $wmgUseConfirmEdit ) {
 				$hCaptchaAccountCreationSiteKey,
 				$hCaptchaAlwaysChallengeSiteKey,
 				$hCaptchaEditSiteKey,
+				$hCaptchaToolforgeSiteKey,
 				$hCaptchaWikipediaAndroidSiteKey,
 				$hCaptchaWikipediaIOSSiteKey
 			);
