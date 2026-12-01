@@ -1288,4 +1288,8 @@ return [
 		'more_like_only' => false,
 	]
 ],
+'wgCirrusSearchLogHighlightsTopN' => [
+	'default' => 5,
+	'wikipedia' => 10 // 10 results fetched and required for analysis purposes (T441464)
+]
 ];
