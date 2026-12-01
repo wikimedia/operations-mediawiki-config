@@ -2939,7 +2939,7 @@ return [
 		// https://phabricator.wikimedia.org/T434143
 		'mediawiki.log_tags_change.v1' => [
 			'destination_event_service' => 'eventgate-main',
-			'schema_title' => 'mediawiki/log/tags_change/',
+			'schema_title' => 'mediawiki/log/tags_change',
 			'message_key_fields' => [
 				'wiki_id' => 'wiki_id',
 				'log_id' => 'log.log_id',
