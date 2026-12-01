@@ -2516,7 +2516,7 @@ function wmfGetOverrideSettings() {
 
 		// T446751 GeoIP2 database is not on beta cluster so don't load it to preempt errors
 		'wgTestKitchenGeoIP2Path' => [
-			'default' => null,
+			'default' => false,
 		],
 
 		// T438463
