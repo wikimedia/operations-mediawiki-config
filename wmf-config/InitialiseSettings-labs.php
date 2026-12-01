@@ -2536,7 +2536,6 @@ function wmfGetOverrideSettings() {
 		// T438463
 		'wmgSuppressOtherLanguageLinkUpdates' => [
 			'default' => false,
-			'dewiki' => true,
 		],
 
 		// T123063
