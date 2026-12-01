@@ -2946,6 +2946,34 @@ return [
 			],
 		],
 
+		// mediawiki.revision_tags_change stream.
+		// The events do not contain private tags.
+		// https://phabricator.wikimedia.org/T434143
+		// Keep dev0 streams until everything is migrated
+		'mediawiki.revision_tags_change.dev0' => [
+			'destination_event_service' => 'eventgate-main',
+			'schema_title' => 'development/revision_tags_change',
+			'message_key_fields' => [
+				// NOTE: Use the same key as mediawiki.page_change.v1.
+				// Then consumers can join the two streams by page.
+				'wiki_id' => 'wiki_id',
+				'page_id' => 'page.page_id',
+			],
+		],
+
+		// mediawiki.log_tags_change stream.
+		// The events do not contain private tags.
+		// https://phabricator.wikimedia.org/T434143
+		// Keep dev0 streams until everything is migrated
+		'mediawiki.log_tags_change.dev0' => [
+			'destination_event_service' => 'eventgate-main',
+			'schema_title' => 'development/log_tags_change',
+			'message_key_fields' => [
+				'wiki_id' => 'wiki_id',
+				'log_id' => 'log.log_id',
+			],
+		],
+
 		/*
 		 * == WDQS Streaming Updater (Flink) output streams ==
 		 * Note that Flink does not produce these through eventgate,
