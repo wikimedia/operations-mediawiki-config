@@ -12960,17 +12960,11 @@ return [
 // NearbyPages extension
 // T246493
 'wmgUseNearbyPages' => [
-	'default' => true,
-	'lockeddown' => false,
-	// T341133
-	'wiktionary' => false,
-	'wikisource' => false,
-	'wikiquote' => false,
-	'wikiversity' => false,
-	'wikibooks' => false,
-	'wikinews' => false,
-	'wikifunctionswiki' => false, // T345459
-	'nowikimedia' => false, // T360782
+	'default' => false,
+	'wikipedia' => true,
+	'commonswiki' => true,
+	'wikivoyage' => true,
+	'wikidatawiki' => true,
 ],
 'wgNearbyPagesUrl' => [
 	'default' => '/w/api.php',
