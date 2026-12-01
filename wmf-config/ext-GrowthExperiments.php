@@ -766,24 +766,6 @@ return [
 		'resources' => true,
 		'personalized-praise' => false,
 	],
-	'+testwiki' => [
-		'personalized-praise' => true,
-	],
-	'+arwiki' => [
-		'personalized-praise' => true,
-	],
-	'+bnwiki' => [
-		'personalized-praise' => true,
-	],
-	'+cswiki' => [
-		'personalized-praise' => true,
-	],
-	'+eswiki' => [
-		'personalized-praise' => true,
-	],
-	'+frwiki' => [
-		'personalized-praise' => true,
-	],
 ],
 
 'wgGEPersonalizedPraiseNotificationsEnabled' => [
@@ -792,12 +774,6 @@ return [
 
 'wgGEPersonalizedPraiseBackendEnabled' => [
 	'default' => false,
-	'arwiki' => true,
-	'bnwiki' => true,
-	'cswiki' => true,
-	'eswiki' => true,
-	'frwiki' => true,
-	'testwiki' => true,
 ],
 
 'wgGETopicsMatchModeEnabled' => [
