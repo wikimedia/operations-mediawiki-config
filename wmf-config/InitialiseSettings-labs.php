@@ -2253,7 +2253,10 @@ function wmfGetOverrideSettings() {
 		],
 		// T445624
 		'wgCampaignEventsEnableReadingListsCardElements' => [
-			'default' => true,
+			// Beta cluster used by Readers teams for design review and QA.
+			'default' => false,
+			// Enable on frwiki for T445624
+			'frwiki' => true,
 		],
 		// T314294
 		'-wmgUsePhonos' => [
