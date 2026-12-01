@@ -13994,10 +13994,17 @@ return [
 		'readinglists/v0' => [ 'availability' => 'discoverable' ],
 		'wikifunctions/v0' => [ 'availability' => 'discoverable' ],
 		'fragments/v0-internal' => [ 'availability' => 'hidden' ],
+		// beta
 		'content/v2-beta' => [ 'availability' => 'disabled' ],
+		'accounts/v2-beta' => [ 'availability' => 'disabled' ],
+		'patrolling/v2-beta' => [ 'availability' => 'disabled' ],
+		'navigation/v2-beta' => [ 'availability' => 'disabled' ],
 	],
 	'+testwiki' => [
 		'content/v2-beta' => [ 'availability' => 'published' ],
+		'accounts/v2-beta' => [ 'availability' => 'published' ],
+		'patrolling/v2-beta' => [ 'availability' => 'published' ],
+		'navigation/v2-beta' => [ 'availability' => 'published' ],
 	],
 	'+metawiki' => [
 		'readinglists/v0' => [ 'availability' => 'published' ],
