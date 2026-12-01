@@ -1488,6 +1488,9 @@ function wmfGetOverrideSettings() {
 		'wgGEHomepageReadingRecommendationsFeaturedCategory' => [
 			'default' => 'Category:Featured articles',
 		],
+		'wgGEQuestionPosterSupportsCaptcha' => [
+			'default' => true,
+		],
 		'wgPropertySuggesterClassifyingPropertyIds' => [
 			'wikidatawiki' => [ 694 ],
 		],
