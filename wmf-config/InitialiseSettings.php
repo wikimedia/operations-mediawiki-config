@@ -11815,7 +11815,6 @@ return [
 
 'wgTestKitchenAuthPreserveQueryParamsExperiments' => [
 	'default' => [],
-	'frwiki' => [ 'hcaptcha-on-french-wikipedia' ], // T405239
 ],
 
 // T401705 Send image beacon and Test Kitchen SDK load event
