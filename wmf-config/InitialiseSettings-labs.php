@@ -2514,6 +2514,11 @@ function wmfGetOverrideSettings() {
 			'default' => 'https://intake-analytics-beta.wmcloud.org/v1/events?hasty=true',
 		],
 
+		// T446751 GeoIP2 database is not on beta cluster so don't load it to preempt errors
+		'wgTestKitchenGeoIP2Path' => [
+			'default' => null,
+		],
+
 		// T438463
 		'wmgSuppressOtherLanguageLinkUpdates' => [
 			'default' => false,
