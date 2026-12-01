@@ -901,4 +901,9 @@ return [
 	'frwiki' => 'Catégorie:Article de qualité',
 ],
 
+'wgGEQuestionPosterSupportsCaptcha' => [
+	'default' => false,
+	'testwiki' => true,
+],
+
 ];
