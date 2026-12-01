@@ -21,6 +21,7 @@ anwiktionary
 arbcom_plwiki
 arcwiki
 arwiki
+arwikinews
 arwikiquote
 arwikisource
 arwiktionary
@@ -58,6 +59,7 @@ bewiktionary
 bewwiki
 bewwiktionary
 bgwiki
+bgwikinews
 bgwikiquote
 bgwiktionary
 bhwiki
@@ -82,6 +84,7 @@ brwiki
 brwikiquote
 brwiktionary
 bswiki
+bswikinews
 bswikiquote
 bswikisource
 bswiktionary
@@ -90,6 +93,7 @@ btmwiktionary
 bugwiki
 bxrwiki
 cawiki
+cawikinews
 cawikiquote
 cawiktionary
 cbk_zamwiki
@@ -112,6 +116,7 @@ crwiktionary
 csbwiki
 csbwiktionary
 cswiki
+cswikinews
 cswikiquote
 cswikisource
 cswikivoyage
@@ -127,6 +132,7 @@ dawiki
 dawikiquote
 dawiktionary
 dewiki
+dewikinews
 dewikiquote
 dewikisource
 dewikivoyage
@@ -144,18 +150,22 @@ dzwiki
 dzwiktionary
 eewiki
 elwiki
+elwikinews
 elwikivoyage
 elwiktionary
 emlwiki
 enwiki
+enwikinews
 enwikiquote
 enwikisource
 enwikivoyage
 eowiki
+eowikinews
 eowikiquote
 eowikivoyage
 eowiktionary
 eswiki
+eswikinews
 eswikiquote
 eswikisource
 eswikivoyage
@@ -168,12 +178,14 @@ euwiktionary
 extwiki
 fatwiki
 fawiki
+fawikinews
 fawikiquote
 fawikivoyage
 fawiktionary
 ffwiki
 fiu_vrowiki
 fiwiki
+fiwikinews
 fiwikiquote
 fiwikisource
 fiwikivoyage
@@ -186,6 +198,7 @@ fowiktionary
 frpwiki
 frrwiki
 frwiki
+frwikinews
 frwikiquote
 frwikivoyage
 frwiktionary
@@ -216,6 +229,7 @@ guwiki
 guwikiquote
 guwiktionary
 guwwiki
+guwwikinews
 guwwiktionary
 gvwiki
 gvwiktionary
@@ -224,6 +238,7 @@ hawiki
 hawiktionary
 hawwiki
 hewiki
+hewikinews
 hewikiquote
 hewikivoyage
 hewiktionary
@@ -241,6 +256,7 @@ hsbwiki
 hsbwiktionary
 htwiki
 huwiki
+huwikinews
 huwikiquote
 huwikisource
 huwiktionary
@@ -273,6 +289,7 @@ iswikiquote
 iswikisource
 iswiktionary
 itwiki
+itwikinews
 itwikiquote
 itwikisource
 itwikivoyage
@@ -280,6 +297,7 @@ itwiktionary
 iuwiki
 jamwiki
 jawiki
+jawikinews
 jawikiquote
 jawikisource
 jawikivoyage
@@ -316,6 +334,7 @@ knwikisource
 knwiktionary
 koiwiki
 kowiki
+kowikinews
 kowikiquote
 kowiktionary
 krcwiki
@@ -344,6 +363,7 @@ lfnwiki
 lgwiki
 lijwiki
 liwiki
+liwikinews
 liwikiquote
 liwikisource
 liwiktionary
@@ -414,6 +434,7 @@ newwiki
 niawiki
 niawiktionary
 nlwiki
+nlwikinews
 nlwikiquote
 nlwikivoyage
 nlwiktionary
@@ -422,6 +443,7 @@ nnwikiquote
 nnwiktionary
 novwiki
 nowiki
+nowikinews
 nowikiquote
 nowikisource
 nowiktionary
@@ -455,6 +477,7 @@ pihwiki
 piwiki
 piwiktionary
 plwiki
+plwikinews
 plwikiquote
 plwikisource
 plwikivoyage
@@ -469,6 +492,7 @@ pswiki
 pswikivoyage
 pswiktionary
 ptwiki
+ptwikinews
 ptwikiquote
 ptwikisource
 ptwikivoyage
@@ -486,12 +510,14 @@ roa_rupwiki
 roa_rupwiktionary
 roa_tarawiki
 rowiki
+rowikinews
 rowikiquote
 rowikisource
 rowikivoyage
 rowiktionary
 ruewiki
 ruwiki
+ruwikinews
 ruwikivoyage
 ruwiktionary
 rwwiki
@@ -508,12 +534,14 @@ scowiki
 scwiki
 scwiktionary
 sdwiki
+sdwikinews
 sdwiktionary
 sewiki
 sgwiki
 sgwiktionary
 shiwiki
 shnwiki
+shnwikinews
 shnwikivoyage
 shnwiktionary
 shwiki
@@ -539,9 +567,11 @@ snwiktionary
 sowiki
 sowiktionary
 sqwiki
+sqwikinews
 sqwikiquote
 sqwiktionary
 srnwiki
+srwikinews
 sswiki
 sswiktionary
 stqwiki
@@ -552,6 +582,7 @@ suwikiquote
 suwikisource
 suwiktionary
 svwiki
+svwikinews
 svwikiquote
 svwikivoyage
 svwiktionary
@@ -561,6 +592,7 @@ sylwiki
 szlwiki
 szywiki
 tawiki
+tawikinews
 tawikisource
 tawiktionary
 taywiki
@@ -575,6 +607,7 @@ tewiktionary
 tgwiki
 thwiki
 thwikimedia
+thwikinews
 thwikiquote
 thwiktionary
 tigwiki
@@ -595,6 +628,7 @@ tpiwiki
 tpiwiktionary
 trvwiki
 trwiki
+trwikinews
 trwikiquote
 trwikisource
 trwikivoyage
@@ -612,6 +646,7 @@ udmwiki
 ugwiki
 ugwiktionary
 ukwiki
+ukwikinews
 ukwikiquote
 ukwikisource
 ukwikivoyage
@@ -656,4 +691,5 @@ zh_classicalwiki
 zh_min_nanwiki
 zh_min_nanwiktionary
 zh_yuewiki
+zhwikinews
 zuwiki
