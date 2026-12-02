@@ -4542,13 +4542,15 @@ if ( $wmgUseWikiLambda ) {
 
 	// Temporary config for the automatic Abstract Article generation script
 	$wgWikiLambdaAbstractWikiArticleStoreTopics = [
-		'Q319', 'Q42', 'Q84', 'Q52', 'Q90', 'Q177978', 'Q842706', 'Q3087908', 'Q5424', 'Q49616', 'Q49613', 'Q12814'
+		'Q319', 'Q42', 'Q84', 'Q52', 'Q90', 'Q177978', 'Q842706', 'Q3087908', 'Q5424', 'Q49616', 'Q49613', 'Q12814',
+		'Q49619', 'Q49622', 'Q49625', 'Q49628', 'Q25337', 'Q7656', 'Q1541962', 'Q16211514', 'Q3533712', 'Q583619'
 	];
 	$wgWikiLambdaAbstractWikiArticleStoreLangs = [ 'en', 'fr', 'de', 'es', 'dag', 'ml', 'ig', 'ha' ];
 
 	// Temporary config for the cross-wiki Abstract Article display controls
 	$wgWikiLambdaAbstractWikiAllowedTopics = [
-		'Q319', 'Q42', 'Q84', 'Q52', 'Q90', 'Q177978', 'Q842706', 'Q3087908', 'Q5424', 'Q49616', 'Q49613', 'Q12814'
+		'Q319', 'Q42', 'Q84', 'Q52', 'Q90', 'Q177978', 'Q842706', 'Q3087908', 'Q5424', 'Q49616', 'Q49613', 'Q12814',
+		'Q49619', 'Q49622', 'Q49625', 'Q49628', 'Q25337', 'Q7656', 'Q1541962', 'Q16211514', 'Q3533712', 'Q583619'
 	];
 	$wgWikiLambdaAbstractWikiAllowedLangs = [ 'en', 'fr', 'de', 'es', 'dag', 'ml', 'ig', 'ha' ];
 
