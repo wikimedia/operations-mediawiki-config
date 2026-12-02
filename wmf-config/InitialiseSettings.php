@@ -8168,20 +8168,9 @@ return [
 ],
 
 'wmgUseUserInfoCard' => [
-	// T405342
-	'default' => false,
-	'testwiki' => true,
-	'azwiki' => true,
-	'dewiki' => false,
-	'enwiki' => true,
-	'frwiki' => true,
-	'hewiki' => true,
-	'itwiki' => true,
-	'jawiki' => true,
-	'nlwiki' => true,
-	'ukwiki' => true,
-	'urwiki' => true,
-	'viwiki' => true,
+	// T438323
+	'default' => true,
+	'dewiki' => false, // T405342
 ],
 
 // ----------- CheckUser end ----------
