@@ -100,6 +100,7 @@ $wikibaseEntityUsageExtension1 = [
 	'svwiki',
 	'thwiki',
 	'trwiki',
+	'zhwiki',
 
 	// s3 wikis
 	'mediawikiwiki',
