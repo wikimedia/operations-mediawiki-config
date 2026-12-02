@@ -10059,6 +10059,17 @@ return [
 	'enwiki' => false,
 	// T443815
 	'frwiki' => false,
+	// T445397
+	'jawiki' => false,
+],
+
+'wgWikimediaAntiAbuseLinkSpamTagInAlphaTest' => [
+	'default' => true,
+	// T445709
+	'enwiki' => false,
+	'frwiki' => false,
+	// T445397
+	'jawiki' => false,
 ],
 
 'wgWikimediaAntiAbuseEnableLinkSpamTag' => [
