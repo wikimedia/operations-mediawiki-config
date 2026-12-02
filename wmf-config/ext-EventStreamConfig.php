@@ -2911,8 +2911,17 @@ return [
 		// revision_feature_counts Linked Artifacts Cache (LAC) artifact of a revision.
 		// https://phabricator.wikimedia.org/T436695
 		'mediawiki.revision_html_feature_counts_change.dev0' => [
-			// TODO: this will be finalized at mediawiki/revision/rendering_feature_counts_change
+			// TODO: this will be removed once v1 is stable
 			'schema_title' => 'development/revision_rendering_feature_counts_change',
+			'message_key_fields' => [
+				'wiki_id' => 'wiki_id',
+				'page_id' => 'page.page_id',
+			],
+			'destination_event_service' => 'eventgate-main',
+		],
+
+		'mediawiki.revision_html_feature_counts_change.v1' => [
+			'schema_title' => 'mediawiki/revision/rendering_feature_counts_change',
 			'message_key_fields' => [
 				'wiki_id' => 'wiki_id',
 				'page_id' => 'page.page_id',
