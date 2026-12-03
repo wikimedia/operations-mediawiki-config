@@ -1449,17 +1449,9 @@ Wikipedia:
         local_wordmark: true
         local_tagline: true
     slwiki:
-        selected: slwiki-200k
-        variants:
-            slwiki-200k:
-                commons: File:Slovene_Wikipedia_200000th_article_vector2010_logo.svg
-                commons_icon: File:Slovene_Wikipedia_200000th_article_logo.svg
-        commons: File:Wikipedia-wordmark-sl.svg
-        comment_2x: T446490
-        comment: T446490
+        comment_2x: T150618
         local_tagline: true
         local_wordmark: true
-        comment_icon: T446490
     smwiki:
         comment: T51125
         comment_2x: T150618
