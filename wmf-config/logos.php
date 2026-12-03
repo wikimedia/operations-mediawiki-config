@@ -332,7 +332,7 @@ return [
 	'siwiki' => '/static/images/project-logos/siwiki.png',
 	'skwiki' => '/static/images/project-logos/skwiki.png',
 	'skrwiki' => '/static/images/project-logos/skrwiki.png', // T268410
-	'slwiki' => '/static/images/project-logos/slwiki.png',
+	'slwiki' => '/static/images/project-logos/slwiki-200k.png', // T446490
 	'smwiki' => '/static/images/project-logos/smwiki.png', // T51125
 	'smnwiki' => '/static/images/project-logos/smnwiki.png',
 	'snwiki' => '/static/images/project-logos/snwiki.png', // T48589
@@ -1235,7 +1235,7 @@ return [
 	'siwiki' => '/static/images/project-logos/siwiki-2x.png', // T150618
 	'skwiki' => '/static/images/project-logos/skwiki-2x.png', // T150618
 	'skrwiki' => '/static/images/project-logos/skrwiki-2x.png', // T268410
-	'slwiki' => '/static/images/project-logos/slwiki-2x.png', // T150618
+	'slwiki' => '/static/images/project-logos/slwiki-200k-2x.png', // T446490
 	'smwiki' => '/static/images/project-logos/smwiki-2x.png', // T150618
 	'smnwiki' => '/static/images/project-logos/smnwiki-2x.png',
 	'snwiki' => '/static/images/project-logos/snwiki-2x.png', // T150618
@@ -7935,6 +7935,7 @@ return [
 	// Wikipedia
 	'enwiki' => '/static/images/icons/enwiki-25.svg', // T414271
 	'kkwiki' => '/static/images/icons/kkwiki-temp25.svg', // T414267
+	'slwiki' => '/static/images/icons/slwiki-200k.svg', // T446490
 	'thwiki' => '/static/images/icons/thwiki-temp25.svg',
 
 	// Wiktionary
