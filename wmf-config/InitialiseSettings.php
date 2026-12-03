@@ -12675,7 +12675,249 @@ return [
 				],
 			],
 		]
-	]
+	],
+	'testwiki' => [
+		// Monthly reader tracker survey. T446234
+		[
+			'name' => 'reader-tracker-test',
+			'type' => 'internal',
+			'privacyPolicy' => 'ext-quicksurveys-reader-tracker-privacy-policy',
+			'enabled' => true,
+			'coverage' => 0,
+			'platforms' => [ 'desktop', 'mobile' ],
+			'audience' => [
+				'anons' => true,
+				'namespaces' => [ 0 ],
+			],
+			'questions' => [
+				[
+					'name' => 'satisfaction',
+					'layout' => 'single-answer',
+					'question' => 'ext-quicksurveys-reader-tracker-satisfaction-question',
+					'answers' => [
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-satisfaction-a1',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-satisfaction-a2',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-satisfaction-a3',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-satisfaction-a4',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-satisfaction-a5',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-satisfaction-a6',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-satisfaction-a7',
+						],
+					],
+					'shuffleAnswersDisplay' => false,
+				],
+				[
+					'name' => 'trust',
+					'layout' => 'single-answer',
+					'question' => 'ext-quicksurveys-reader-tracker-trust-question',
+					'answers' => [
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-trust-a1',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-trust-a2',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-trust-a3',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-trust-a4',
+						],
+					],
+					'shuffleAnswersDisplay' => false,
+				],
+				[
+					'name' => 'visit-frequency',
+					'layout' => 'single-answer',
+					'question' => 'ext-quicksurveys-reader-tracker-visit-frequency-question',
+					'answers' => [
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-visit-frequency-a1',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-visit-frequency-a2',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-visit-frequency-a3',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-visit-frequency-a4',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-visit-frequency-a5',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-visit-frequency-a6',
+						],
+					],
+					'shuffleAnswersDisplay' => false,
+				],
+				[
+					'name' => 'age',
+					'layout' => 'single-answer',
+					'question' => 'ext-quicksurveys-reader-tracker-age-question',
+					'answers' => [
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a1',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a2',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a3',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a4',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a5',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a6',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a7',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a8',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-age-a9',
+						],
+					],
+					'shuffleAnswersDisplay' => false,
+				],
+				[
+					'name' => 'education',
+					'layout' => 'single-answer',
+					'question' => 'ext-quicksurveys-reader-tracker-education-question',
+					'answers' => [
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-education-a1',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-education-a2',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-education-a3',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-education-a4',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-education-a5',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-education-a6',
+						],
+					],
+					'description' => 'ext-quicksurveys-reader-tracker-education-description',
+					'shuffleAnswersDisplay' => false,
+					'dependsOn' => [
+						[
+							'question' => 'age',
+							'answerIsOneOf' => [
+								'ext-quicksurveys-reader-tracker-age-a2',
+								'ext-quicksurveys-reader-tracker-age-a3',
+								'ext-quicksurveys-reader-tracker-age-a4',
+								'ext-quicksurveys-reader-tracker-age-a5',
+								'ext-quicksurveys-reader-tracker-age-a6',
+								'ext-quicksurveys-reader-tracker-age-a7',
+								'ext-quicksurveys-reader-tracker-age-a8',
+								'ext-quicksurveys-reader-tracker-age-a9',
+							],
+						],
+					],
+				],
+				[
+					'name' => 'gender',
+					'layout' => 'multiple-answer',
+					'question' => 'ext-quicksurveys-reader-tracker-gender-question',
+					'answers' => [
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-gender-a1',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-gender-a2',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-gender-a3',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-gender-a4',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-gender-a5',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-gender-a6',
+							'freeformTextLabel' => 'ext-quicksurveys-reader-tracker-gender-a6-text',
+						],
+					],
+					'description' => 'ext-quicksurveys-reader-tracker-gender-description',
+					'shuffleAnswersDisplay' => false,
+					'dependsOn' => [
+						[
+							'question' => 'age',
+							'answerIsOneOf' => [
+								'ext-quicksurveys-reader-tracker-age-a2',
+								'ext-quicksurveys-reader-tracker-age-a3',
+								'ext-quicksurveys-reader-tracker-age-a4',
+								'ext-quicksurveys-reader-tracker-age-a5',
+								'ext-quicksurveys-reader-tracker-age-a6',
+								'ext-quicksurveys-reader-tracker-age-a7',
+								'ext-quicksurveys-reader-tracker-age-a8',
+								'ext-quicksurveys-reader-tracker-age-a9',
+							],
+						],
+					],
+				],
+				[
+					'name' => 'feedback',
+					'layout' => 'single-answer',
+					'question' => 'ext-quicksurveys-reader-tracker-feedback-question',
+					'answers' => [
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-feedback-a1',
+							'freeformTextLabel' => 'ext-quicksurveys-reader-tracker-feedback-a1-text',
+						],
+						[
+							'label' => 'ext-quicksurveys-reader-tracker-feedback-a2',
+						],
+					],
+					'shuffleAnswersDisplay' => false,
+					'dependsOn' => [
+						[
+							'question' => 'age',
+							'answerIsOneOf' => [
+								'ext-quicksurveys-reader-tracker-age-a2',
+								'ext-quicksurveys-reader-tracker-age-a3',
+								'ext-quicksurveys-reader-tracker-age-a4',
+								'ext-quicksurveys-reader-tracker-age-a5',
+								'ext-quicksurveys-reader-tracker-age-a6',
+								'ext-quicksurveys-reader-tracker-age-a7',
+								'ext-quicksurveys-reader-tracker-age-a8',
+								'ext-quicksurveys-reader-tracker-age-a9',
+							],
+						],
+					],
+				],
+			],
+		],
+	],
 ],
 
 // WikidataPageBanner extension (T98029)
