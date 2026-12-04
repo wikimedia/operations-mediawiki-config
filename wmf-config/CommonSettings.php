@@ -4110,7 +4110,7 @@ if ( $wmgAllowLabsAnonEdits ) {
 	// Cloud VPS VMs with floating/public addresses
 	$wgSoftBlockRanges[] = '185.15.56.0/24';
 	// Cloud VPS IPv6 ranges
-	$wgSoftBlockRanges[] = ' 2a02:ec80:a000::/48';
+	$wgSoftBlockRanges[] = '2a02:ec80:a000::/48';
 
 	// Cloud VPS is also exempt from autoblocks, so that someone abusing using a tool
 	// does not get everyone else using that tool blocked.
