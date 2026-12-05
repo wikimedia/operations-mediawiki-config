@@ -4469,7 +4469,10 @@ return [
 		'Mostlinkedtemplates',
 		'Unusedtemplates',
 	],
-	'enwiki' => [ 'Mostlinkedtemplates' ],
+	'enwiki' => [
+		'Mostcategories',
+		'Mostlinkedtemplates',
+	],
 	'frwiki' => [ 'Mostcategories' ],
 ],
 
