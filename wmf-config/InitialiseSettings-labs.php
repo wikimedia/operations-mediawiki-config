@@ -1293,6 +1293,11 @@ function wmfGetOverrideSettings() {
 			'default' => SCHEMA_COMPAT_NEW,
 		],
 
+		// T398151
+		'-wgLogParamsMigrationStage' => [
+			'default' => SCHEMA_COMPAT_NEW,
+		],
+
 		'-wgAbuseFilterEnableBlockedExternalDomain' => [
 			'default' => true,
 		],
