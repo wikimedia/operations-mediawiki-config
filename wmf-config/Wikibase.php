@@ -461,6 +461,8 @@ if ( $wmgUseWikibaseClient ) {
 
 	$wgWBClientSettings['siteGroup'] = $wbSiteGroup;
 
+	$wgWBClientSettings['showOtherLanguageLinkFilterOption'] = true;
+
 	if ( $wgDBname === 'wikidatawiki' || $wgDBname === 'testwikidatawiki' ) {
 		$wgWBClientSettings['languageLinkSiteGroup'] = 'wikipedia';
 		$wgWBClientSettings['showExternalRecentChanges'] = false;
@@ -470,11 +472,6 @@ if ( $wmgUseWikibaseClient ) {
 		$wgWBClientSettings['showOtherLanguageLinkFilterOption'] = false;
 	}
 	// TODO clean up slightly messy client only config in this condition above this line
-
-	// Temporary, see T436924
-	if ( $wmgRealm === 'labs' || $wgDBname === 'testwiki' ) {
-		$wgWBClientSettings['showOtherLanguageLinkFilterOption'] = true;
-	}
 
 	// to be safe, keeping this here although $wgDBname is default setting
 	$wgWBClientSettings['siteGlobalID'] = $wgDBname;
