@@ -997,7 +997,7 @@ return [
 'vepwiki' => [ 'wikipedia', 'specialcontribute', 'medium', 'wikidataclient', 'commonsuploads', 'growthexperiments', 'parsoidrendered', 'sul' ],
 'vewiki' => [ 'wikipedia', 'small', 'specialcontribute', 'wikidataclient', 'commonsuploads', 'growthexperiments', 'parsoidrendered', 'sul' ],
 'vewikimedia' => [ 'fishbowl', 'footer-legal-contact-link-exclusions', 'small', 'group1', 'translate' ],
-'viwiki' => [ 'wikipedia', 'specialcontribute', 'wikidataclient', 'cirrussearch-big-indices', 'growthexperiments', 'parsoidrendered', 'sul', 'wikilove', 'automoderator-revertrisk-multilingual' ],
+'viwiki' => [ 'wikipedia', 'specialcontribute', 'wikidataclient', 'cirrussearch-big-indices', 'growthexperiments', 'parsoidrendered', 'sul', 'wikilove', 'automoderator-revertrisk-multilingual', 'wikimediaantiabuse-abusereview' ],
 'viwikibooks' => [ 'small', 'wikidataclient', 'visualeditor-nondefault', 'commonsuploads', 'group1', 'nowikidatadescriptiontaglines', 'parsoidrendered', 'sul' ],
 'viwikiquote' => [ 'small', 'wikidataclient', 'visualeditor-nondefault', 'commonsuploads', 'group1', 'parsoidrendered', 'sul' ],
 'viwikisource' => [ 'flow', 'medium', 'wikidataclient', 'visualeditor-nondefault', 'commonsuploads', 'group1', 'nowikidatadescriptiontaglines', 'cirrussearch-big-indices', 'sul' ],

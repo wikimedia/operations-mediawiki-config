@@ -9984,6 +9984,8 @@ return [
 	'frwiki' => true,
 	'eswiki' => true,
 	'metawiki' => true,
+	// T447563
+	'viwiki' => true,
 ],
 
 'wgWikimediaAntiAbuseEnablePersonalInfoFlagNotifications' => [
@@ -9998,6 +10000,8 @@ return [
 	'frwiki' => true,
 	'eswiki' => true,
 	'metawiki' => true,
+	// T447563
+	'viwiki' => true,
 ],
 
 'wgWikimediaAntiAbuseEnableVandalismTag' => [
@@ -10013,6 +10017,8 @@ return [
 	'eswiki' => true,
 	'metawiki' => true,
 	'jawiki' => true,
+	// T447563
+	'viwiki' => true,
 ],
 
 'wgWikimediaAntiAbuseVandalismTagInAlphaTest' => [
@@ -10023,6 +10029,8 @@ return [
 	'frwiki' => false,
 	// T445397
 	'jawiki' => false,
+	// T447563
+	'viwiki' => false,
 ],
 
 'wgWikimediaAntiAbuseLinkSpamTagInAlphaTest' => [
@@ -10032,6 +10040,8 @@ return [
 	'frwiki' => false,
 	// T445397
 	'jawiki' => false,
+	// T447563
+	'viwiki' => false,
 ],
 
 'wgWikimediaAntiAbuseEnableLinkSpamTag' => [
@@ -10044,6 +10054,8 @@ return [
 	'eswiki' => true,
 	'metawiki' => true,
 	'jawiki' => true,
+	// T447563
+	'viwiki' => true,
 ],
 
 'wgWikimediaAntiAbuseExternalLinkContentPolicies' => [
@@ -10056,6 +10068,7 @@ return [
 	'eswiki' => [ 'link-spam' ],
 	'metawiki' => [ 'link-spam' ],
 	'jawiki' => [ 'link-spam' ],
+	'viwiki' => [ 'link-spam' ],
 ],
 
 'wmgUseWikimediaEvents' => [
