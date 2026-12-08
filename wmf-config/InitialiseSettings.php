@@ -10074,6 +10074,11 @@ return [
 	'viwiki' => [ 'link-spam' ],
 ],
 
+'wgWikimediaAntiAbuseEnableFlaggedAccountsQueue' => [
+	'default' => false,
+	'testwiki' => true,
+],
+
 'wmgUseWikimediaEvents' => [
 	'default' => true, // Cannot use 'sul' here because of closed carve out
 	'closed' => false, // T158721
