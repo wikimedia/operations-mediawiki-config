@@ -13199,6 +13199,11 @@ return [
 	'wikipedia' => true,
 	'wikitech' => true,
 ],
+// T443711
+'wgReadingListsEnableBetaQuickSurvey' => [
+	'default' => false,
+	'wikipedia' => true,
+],
 // T422833, T420881
 'wgReadingListsBetaDefaultForNewAccountsAfter' => [
 	'default' => null,

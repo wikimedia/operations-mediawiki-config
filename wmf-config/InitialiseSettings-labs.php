@@ -1183,6 +1183,12 @@ function wmfGetOverrideSettings() {
 			'default' => true,
 		],
 
+		// T443711
+		'wgReadingListsEnableBetaQuickSurvey' => [
+			'default' => false,
+			'wikipedia' => true,
+		],
+
 		// T419163
 		'wgReadingListsBetaDefaultForNewAccountsAfter' => [
 			'default' => '20260313000000',
