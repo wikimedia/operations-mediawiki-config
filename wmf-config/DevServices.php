@@ -12,7 +12,7 @@
 return [
 	'dev' => [
 		'udp2log' => 'logger:8420',
-		'redis_lock' => '',
+		'redis_default_lock' => '',
 		'etcd' => [
 			'host' => 'etcd:2379',
 			'protocol' => 'https'
@@ -54,5 +54,7 @@ return [
 		'mpic' => null,
 		'analytics-web' => null,
 		'test-kitchen' => null,
+		'data-gateway' => null,
+		'linked-artifacts' => null,
 	]
 ];
