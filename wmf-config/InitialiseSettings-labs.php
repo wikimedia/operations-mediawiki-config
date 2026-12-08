@@ -2524,11 +2524,6 @@ function wmfGetOverrideSettings() {
 			'default' => false,
 		],
 
-		// T438463
-		'wmgSuppressOtherLanguageLinkUpdates' => [
-			'default' => false,
-		],
-
 		// T123063
 		'wgSiteMatrixSpecialPageLanguageLinks' => [
 			'default' => true,

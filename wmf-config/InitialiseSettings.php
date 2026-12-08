@@ -15056,9 +15056,7 @@ return [
 ],
 
 'wmgSuppressOtherLanguageLinkUpdates' => [
-	'default' => true,
-	'cswikiversity' => false,
-	'testwiki' => false,
+	'default' => false,
 ],
 
 // T440873
