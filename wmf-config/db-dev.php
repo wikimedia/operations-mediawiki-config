@@ -49,6 +49,10 @@ $wgLBFactoryConf = [
 		'extension1' => [
 			'db:3306' => 1,
 		],
+
+		'extension4' => [
+			'db:3306' => 1,
+		],
 	],
 
 	'templateOverridesByCluster' => [
