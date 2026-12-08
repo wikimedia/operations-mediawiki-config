@@ -14273,6 +14273,29 @@ return [
 	'default' => true, // T445217
 ],
 
+// T445219
+'wgCampaignEventsEnableReadingListsCardElements' => [
+	'default' => false,
+	'arwiki' => true,
+	'bnwiki' => true,
+	'cswiki' => true,
+	'dewiki' => true,
+	'enwiki' => true,
+	'eswiki' => true,
+	'frwiki' => true,
+	'hewiki' => true,
+	'itwiki' => true,
+	'jawiki' => true,
+	'kowiki' => true,
+	'nlwiki' => true,
+	'plwiki' => true,
+	'ptwiki' => true,
+	'ruwiki' => true,
+	'svwiki' => true,
+	'viwiki' => true,
+	'zhwiki' => true,
+],
+
 'wgCdnMatchParameterOrder' => [
 	'default' => false, // T314868
 ],
