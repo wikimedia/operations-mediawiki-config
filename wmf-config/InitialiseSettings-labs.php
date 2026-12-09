@@ -886,7 +886,8 @@ function wmfGetOverrideSettings() {
 		],
 
 		'-wmgWikibaseSearchIndexProperties' => [
-			'default' => []
+			'default' => [],
+			'commonswiki' => [ 'P253152' ], // date, set by UploadWizard
 		],
 
 		'-wmgWikibaseSearchIndexPropertiesExclude' => [
@@ -907,6 +908,10 @@ function wmfGetOverrideSettings() {
 		],
 		'-wgWBCSLanguageSelectorStatementBoost' => [
 			'default' => []
+		],
+		'-wgWBCSAllowedStatementTimeProperties' => [
+			'default' => [],
+			'commonswiki' => [ 'P253152' ], // date, set by UploadWizard
 		],
 
 		'-wmgWikibaseDisabledDataTypes' => [
