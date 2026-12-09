@@ -14787,20 +14787,20 @@ return [
 'wgWMCDiscordPreviewEnabled' => [
 	'default' => false,
 	'testwiki' => true,
-	'enwiki' => true,
+	'enwiki' => false,
 ],
 
 'wgWMCDiscord' => [
 	'default' => [],
 	'testwiki' => [
 		'baseUrl' => 'https://test.wikipedia.org/w/rest.php/discord/v0-internal/discord-preview',
-		'wprov' => 'diim1',
-		'surveyCoverage' => 0,
+		'wprov' => 'diim2',
+		'surveyCoverage' => 1.0,
 	],
 	'enwiki' => [
 		'baseUrl' => 'https://en.wikipedia.org/w/rest.php/discord/v0-internal/discord-preview',
-		'wprov' => 'diim1',
-		'surveyCoverage' => 0,
+		'wprov' => 'diim2',
+		'surveyCoverage' => 0.1,
 	],
 ],
 
