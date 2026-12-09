@@ -15801,9 +15801,7 @@ return [
 
 // T123063
 'wgSiteMatrixSpecialPageLanguageLinks' => [
-	'default' => false,
-	'group0' => true,
-	'group1' => true,
+	'default' => true,
 ],
 
 ];
