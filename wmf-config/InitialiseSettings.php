@@ -11489,7 +11489,7 @@ return [
 	'default' => [],
 	'wikidatawiki' => [ 'P31', 'P279' ], // instance of, subclass of
 	'testwikidatawiki' => [ 'P7', 'P700' ], // test only: Item and ExternalId
-	'commonswiki' => [ 'P180' ], // depicts
+	'commonswiki' => [ 'P180', 'P571' ], // depicts, inception
 	'testcommonswiki' => [ 'P292' ], // depicts
 ],
 
