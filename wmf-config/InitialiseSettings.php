@@ -10077,6 +10077,7 @@ return [
 'wgWikimediaAntiAbuseEnableFlaggedAccountsQueue' => [
 	'default' => false,
 	'testwiki' => true,
+	'enwiki' => true,
 ],
 
 'wmgUseWikimediaEvents' => [
