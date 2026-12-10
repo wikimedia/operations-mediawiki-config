@@ -1858,6 +1858,13 @@ return [
 					],
 				],
 			],
+			// https://phabricator.wikimedia.org/T448025
+			'consumers' => [
+				'analytics_hive_ingestion' => [
+					'enabled' => true,
+					'spark_job_ingestion_scale' => 'medium',
+				],
+			],
 		],
 		'mediawiki.editattempt_block' => [
 			'schema_title' => 'analytics/mediawiki/editattemptsblocked',
