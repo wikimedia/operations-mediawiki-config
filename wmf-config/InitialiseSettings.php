@@ -7576,6 +7576,7 @@ return [
 'wgCitoidPDFSupport' => [
 	'default' => false,
 	'testwiki' => true,
+	'dewiki' => true,
 ],
 
 // T432544: default a <ref> without an explicit dir attribute to dir="auto", so
