@@ -13138,6 +13138,7 @@ return [
 // T398151
 'wgLogParamsMigrationStage' => [
 	'default' => SCHEMA_COMPAT_OLD,
+	'testwiki' => SCHEMA_COMPAT_NEW,
 ],
 
 'wgXmlDumpSchemaVersion' => [
