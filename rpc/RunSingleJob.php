@@ -74,7 +74,9 @@ try {
 			// END TODO
 			header( 'X-Readonly: true' );
 		}
-		http_response_code( 500 );
+		// The executor names the status for a failure that a retry cannot fix.
+		// Any other failure is a 500, which change-propagation retries.
+		http_response_code( $response['httpStatus'] ?? 500 );
 	}
 	$mediawiki->restInPeace();
 } catch ( Exception $e ) {
