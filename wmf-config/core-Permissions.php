@@ -6331,6 +6331,7 @@ return [
 		'wikifunctions-staff' => [ 'functioneer', 'functionmaintainer', 'wikifunctions-staff' ],
 	],
 	'+wikimaniawiki' => [
+		'bureaucrat' => [ 'sysop' ], // T448182
 		'sysop' => [
 			'extendedconfirmed', // T389729
 			'uploader', // T225505
