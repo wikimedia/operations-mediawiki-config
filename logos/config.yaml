@@ -735,8 +735,16 @@ Wikipedia:
         commons_tagline: 'File:Wikipedia-tagline-isv.svg'
         comment_tagline: T429935
     itwiki:
+        selected: itwiki-2m
         commons: 'File:Wikipedia-logo-v2-it.svg'
         commons_tagline: 'File:Wikipedia-tagline-it.svg'
+        height_tagline: '26'
+        variants:
+            itwiki-2m:
+                commons: 'File:Wikipedia-logo-it-2000000.svg'
+                commons_tagline: 'File:Wikipedia tagline 2 milioni vector 2022.svg'
+        comment: T448222
+        comment_2x: T448222
         comment_tagline: T258552
     iuwiki:
         comment: T42285

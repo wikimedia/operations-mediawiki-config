@@ -187,7 +187,7 @@ return [
 	'iowiki' => '/static/images/project-logos/iowiki.png', // T48589
 	'iswiki' => '/static/images/project-logos/iswiki.png', // T42285
 	'isvwiki' => '/static/images/project-logos/isvwiki.png', // T429935
-	'itwiki' => '/static/images/project-logos/itwiki.png',
+	'itwiki' => '/static/images/project-logos/itwiki-2m.png', // T448222
 	'iuwiki' => '/static/images/project-logos/iuwiki.png', // T42285
 	'jamwiki' => '/static/images/project-logos/jamwiki.png', // T134017
 	'jawiki' => '/static/images/project-logos/jawiki.png',
@@ -1098,7 +1098,7 @@ return [
 	'iowiki' => '/static/images/project-logos/iowiki-2x.png', // T150618
 	'iswiki' => '/static/images/project-logos/iswiki-2x.png', // T150618
 	'isvwiki' => '/static/images/project-logos/isvwiki-2x.png', // T429935
-	'itwiki' => '/static/images/project-logos/itwiki-2x.png',
+	'itwiki' => '/static/images/project-logos/itwiki-2m-2x.png', // T448222
 	'iuwiki' => '/static/images/project-logos/iuwiki-2x.png', // T150618
 	'jamwiki' => '/static/images/project-logos/jamwiki-2x.png', // T134017
 	'jawiki' => '/static/images/project-logos/jawiki-2x.png', // T150618
@@ -5934,9 +5934,9 @@ return [
 		'height' => 14,
 	],
 	'itwiki' => [ // T258552
-		'src' => '/static/images/mobile/copyright/wikipedia-tagline-it.svg',
-		'width' => 117,
-		'height' => 13,
+		'src' => '/static/images/mobile/copyright/wikipedia-tagline-it-2m.svg',
+		'width' => 140,
+		'height' => 26,
 	],
 	'iuwiki' => [
 		'src' => '/static/images/mobile/copyright/wikipedia-tagline-iu.svg',
