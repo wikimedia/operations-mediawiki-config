@@ -1174,6 +1174,11 @@ return [
 	'+metawiki' => [ // T31129
 		'R' => 202,
 	],
+	'+minwikisource' => [ // T447936
+		'Portal_talk' => 101,
+		'Author' => 102,
+		'Author_talk' => 103,
+	],
 	'+mlwiki' => [
 		'വിക്കി' => NS_PROJECT,
 		'വിക്കിസം' => NS_PROJECT_TALK,
@@ -3809,9 +3814,11 @@ return [
 		104 => 'Œuvia', // Work - T257672
 		105 => 'Discuscion_œuvia', // T257672
 	],
-	'minwikisource' => [ // T408343
-		100 => 'Portal',
-		101 => "Rundiang_Portal",
+	'minwikisource' => [
+		100 => 'Portal', // T408343
+		101 => 'Rundiang_Portal', // T408343
+		102 => 'Pangarang', // T447936 - Author
+		103 => 'Rundiang_Pangarang', // T447936 - Author talk
 	],
 	'mkwikisource' => [
 		102 => 'Автор', // Author
