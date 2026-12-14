@@ -14825,7 +14825,7 @@ return [
 'wgWMCDiscordPreviewEnabled' => [
 	'default' => false,
 	'testwiki' => true,
-	'enwiki' => false,
+	'enwiki' => true,
 ],
 
 'wgWMCDiscord' => [
