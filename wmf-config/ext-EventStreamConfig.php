@@ -3696,6 +3696,28 @@ return [
 				],
 			],
 		],
+		// Stream configuration for fundraising (T445096)
+		'fundraising_metrics.web_base' => [
+			'schema_title' => 'analytics/product_metrics/web/base',
+			'destination_event_service' => 'eventgate-analytics-external',
+			'producers' => [
+				'test_kitchen' => [
+					'is_test_kitchen_stream' => true,
+				],
+				'eventgate' => [
+					'use_edge_uniques' => true,
+				]
+			],
+			// This stream has a custom job to import from kafka -> hadoop ?
+			'consumers' => [
+				'analytics_hadoop_ingestion' => [
+					'enabled' => false,
+				],
+				'analytics_hive_ingestion' => [
+					'enabled' => false,
+				],
+			],
+		],
 		'analytics.haproxy_requestctl' => [
 			'schema_title' => 'analytics/haproxy_requestctl',
 			'destination_event_service' => 'eventgate-analytics',
