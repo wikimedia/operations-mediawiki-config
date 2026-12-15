@@ -3392,7 +3392,7 @@ return [
 'wgWMCDonorAccountCreation' => [
 	'default' => 0,
 	// T448164
-	'enwiki' => 0.4,
+	'enwiki' => 40,
 ],
 
 # wgImportSources @{
