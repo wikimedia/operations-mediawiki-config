@@ -2382,8 +2382,10 @@ return [
 			'editautoreviewprotected' => true, // T337430
 			'move-categorypages' => true, // T341707
 			'suppressredirect' => true, // T341707
+			'unwatchedpages' => true, // T448836
 		],
 		'engineer' => [ // T144599, T190619, T355499
+			'abusefilter-modify-blocked-external-domains' => true, // T448836
 			'apihighlimits' => true,
 			'editcontentmodel' => true,
 			'editinterface' => true,
@@ -2391,6 +2393,7 @@ return [
 			'editsitejson' => true,
 			'edituserjson' => true,
 			'jsonconfig-flush' => true,
+			'managechangetags' => true, // T448836
 			'move-categorypages' => true,
 			'move-subpages' => true,
 			'movefile' => true,
