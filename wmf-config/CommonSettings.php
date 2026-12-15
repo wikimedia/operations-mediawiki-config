@@ -3140,7 +3140,7 @@ if ( $wmgUseTranslate ) {
 
 	$wgEnablePageTranslation = true;
 
-	if ( $wgDBname === 'commonswiki' ) {
+	if ( $wgDBname === 'commonswiki' || $wgDBname === 'wikimaniawiki' ) { // T55677, T448197
 		$wgTranslateMessageNamespaces[] = NS_MEDIAWIKI;
 		$wgHooks['TranslatePostInitGroups'][] = static function ( &$cc ) {
 			$id = 'wiki-translatable';
