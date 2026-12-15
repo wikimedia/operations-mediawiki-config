@@ -45,4 +45,14 @@ $wmgThrottlingExceptions[] = [
 	'tempaccountvalue' => 40,
 ];
 
+// T448757: Lift IP cap for a Wikipedia workshop
+$wmgThrottlingExceptions[] = [
+	'from'   => '2026-12-17T09:00 +01:00',
+	'to'     => '2026-12-17T14:00 +01:00',
+	'IP'     => [ '147.231.27.236', '147.231.11.250', '147.231.11.254', '147.231.11.253' ],
+	'dbname' => [ 'cswiki', 'commonswiki', 'wikidatawiki' ],
+	'value'  => 40,
+	'tempaccountvalue' => 40,
+];
+
 ## Add throttling definitions above.
