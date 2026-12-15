@@ -817,6 +817,7 @@ return [
 		], // T30465, T119446
 		'checkuser' => [
 			'browsearchive' => true,
+			'deferredblock' => true, // T448928
 			'deletedhistory' => true,
 			'deletedtext' => true,
 			'securepoll-create-poll' => true, // T378287
