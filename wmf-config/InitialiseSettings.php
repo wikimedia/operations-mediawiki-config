@@ -3895,6 +3895,7 @@ return [
 	'fawikinews' => false, // T85380
 	'foundationwiki' => false,
 	'frwikiversity' => false, // T324277
+	'hewikisource' => false, // T448087
 	'pflwiki' => false, // T205055
 	'rmwiki' => false,
 	'ruwikibooks' => false, // T342800
