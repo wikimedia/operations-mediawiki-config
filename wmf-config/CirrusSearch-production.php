@@ -126,27 +126,28 @@ $wgCirrusSearchPoolCounterRules = [
 
 		],
 	],
-	// T405482: deep web scraping, web requests without cookies.
+	// Trust D & F are automated
 	[
 		'pool' => 'CirrusSearch-Automated',
-		'entry_point' => [ 'index' ],
-		'missing_headers' => [ 'cookie' ],
 		'headers' => [
-			// E & F includes most logged-out traffic
-			// D is for bots that identify with a compliant UA and are thus rate-limited
-			'x-trusted-request' => '/^[EF]$/'
+			'x-trusted-request' => '/^[DF]$/'
 		],
-		'min_depth' => 100,
 	],
-	// Public cloud clients, replaces wgCirrusSearchAutomationHeaderRegexes.
+	// Trust E without x-is-browser is automated
 	[
 		'pool' => 'CirrusSearch-Automated',
 		'headers' => [
-			'x-provenance' => '/(?i)(^|;)(cloud=|datacenter=true)/',
-			// E & F includes most logged-out traffic
-			// D is for bots that identify with a compliant UA and are thus rate-limited
-			'x-trusted-request' => '/^[EF]$/'
-		]
+			'x-trusted-request' => '/^E$/'
+		],
+		'missing_headers' => [ 'x-is-browser' ]
+	],
+	// Trust E with x-is-browser <= 30 is likely automated
+	[
+		'pool' => 'CirrusSearch-Automated',
+		'headers' => [
+			'x-trusted-request' => '/^E$/'
+		],
+		'x-is-browser' => '/^(-[0-9]+|[0-9]|[12][0-9]|30)$/'
 	],
 	// Deep pagination is expensive.
 	[ 'pool' => 'CirrusSearch-ExpensiveFullText', 'min_depth' => 1000 ],
