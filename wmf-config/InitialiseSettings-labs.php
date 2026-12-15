@@ -989,12 +989,6 @@ function wmfGetOverrideSettings() {
 			'default' => true, // T127297
 		],
 
-		// Ensure ?action=credits isn't break and allow to work
-		// to cache this information. See T130820.
-		'wgMaxCredits' => [
-			'default' => -1,
-		],
-
 		// Test PageAssessments. See T125551.
 		'wmgUsePageAssessments' => [
 			'default' => true,
