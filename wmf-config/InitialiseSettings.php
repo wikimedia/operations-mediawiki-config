@@ -2325,6 +2325,7 @@ return [
 		'localhost' => [ 'logstash' => false ],
 		'LockManager' => 'warning',
 		'logging' => 'debug',
+		'LoginInterstitial' => [ 'udp2log' => false, 'logstash' => 'info', 'sample' => 1000 ],
 		'LoginNotify' => 'info',
 		'MassMessage' => 'debug', // for 59464 -legoktm 2013/12/15
 		'Math' => 'info', // mobrovac for T121445
