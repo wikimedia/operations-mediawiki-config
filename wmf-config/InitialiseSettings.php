@@ -4053,19 +4053,6 @@ return [
 
 'wgPersonalDashboardBlueDot' => [
 	'default' => false, // NOTE: do not enable without OK from Moderator Tools team
-
-	// T417665
-	'testwiki' => true,
-	'test2wiki' => true,
-
-	// T418613
-	'idwiki' => true,
-	'simplewiki' => true,
-	'thwiki' => true,
-	'trwiki' => true,
-
-	// T421415
-	'enwiki' => true,
 ],
 
 'wgPersonalDashboardReviewChangesMlModel' => [

@@ -1021,16 +1021,6 @@ function wmfGetOverrideSettings() {
 			'default' => 0,
 		],
 
-		'-wgPersonalDashboardBlueDot' => [
-			'default' => false,
-
-			// T441729
-			'enwiki' => true,
-			'simplewiki' => true,
-			'testwiki' => true,
-			'test2wiki' => true,
-		],
-
 		'-wgPersonalDashboardActiveDiscussionsPages' => [
 			'default' => [],
 
