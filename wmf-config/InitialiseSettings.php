@@ -8043,7 +8043,7 @@ return [
 ],
 
 // ----------- CheckUser start ----------
-// Do not change these settings without Trust and Safety Product, Legal, T&S, and Security sign-off first.
+// Do not change these settings without Product Safety and Integrity, Legal, T&S, and Security sign-off first.
 
 // Enabled on all Production wikis except old closed wikis. Not installed on the beta cluster.
 // Older closed wikis are excluded because:
@@ -8176,6 +8176,12 @@ return [
 'wgCheckUserAbuseFilterEdgeHeaderVariablesEnabled' => [
 	'default' => true,
 	'metawiki' => false,
+],
+
+// T448814
+'wgCheckUserUserAgentSearchEnabled' => [
+	'default' => false,
+	'testwiki' => true,
 ],
 
 'wmgUseUserInfoCard' => [
