@@ -382,9 +382,11 @@ class CirrusTest extends WgConfTestCase {
 		}
 	}
 
-	public function testPoolCounterRuleRegex() {
+	public function testPoolCounterRuleTypeAndRegex() {
 		$config = $this->loadCirrusConfig( 'production', 'enwiki', 'wiki' );
 		foreach ( $config['wgCirrusSearchPoolCounterRules'] as $rule ) {
+			$unknownRules = array_diff( array_keys( $rule ), [ 'pool', 'headers', 'missing_headers', 'min_depth', 'entry_point', 'syntax' ] );
+			$this->assertEquals( [], $unknownRules, "Rule types for ${rule['pool']} are known" );
 			foreach ( $rule['headers'] ?? [] as $header => $regex ) {
 				$this->assertNotFalse(
 					preg_match( $regex, "somestring" ),
