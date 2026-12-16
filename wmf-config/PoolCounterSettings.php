@@ -33,18 +33,18 @@ $wgPoolCounterConf = [
 	// can cap out without interfering with interactive users.
 	'CirrusSearch-Automated' => [
 		'class' => 'PoolCounter_Client',
-		'timeout' => 5,
+		'timeout' => 15,
 		'workers' => 30,
-		'maxqueue' => 30,
+		'maxqueue' => 35,
 	],
 	// Trust ~>= D queries to commonswiki using mediasearch
-	// 55 nodes * 42 cpus, giving 15% of chi cores capacity to this bucket:
-	// 0.15 * 55 (nodes) * 48 (cpus) / 32 (shards) ~= 16
+	// 55 nodes * 42 cpus, giving 20% of chi cores capacity to this bucket:
+	// 0.20 * 55 (nodes) * 48 (cpus) / 32 (shards) ~= 16
 	'CirrusSearch-Automated-MediaSearch' => [
 		'class' => 'PoolCounter_Client',
 		'timeout' => 5,
-		'workers' => 12,
-		'maxqueue' => 12,
+		'workers' => 16,
+		'maxqueue' => 20,
 	],
 	// Super common and mostly fast
 	'CirrusSearch-Prefix' => [
