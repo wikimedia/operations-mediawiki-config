@@ -3827,13 +3827,6 @@ return [
 	'default' => 10,
 	'private' => 0,
 ],
-
-// T449482
-// Please do not add more global groups to this list without consulting Product Safety and Integrity
-'wgSkipCaptchaMinimumEditCountExemptGlobalGroups' => [
-	'default' => [ 'captcha-exempt', 'steward', 'global-bot', 'global-sysop' ],
-	'private' => [],
-],
 # @} end of Captcha
 
 'wgWantedPagesThreshold' => [
