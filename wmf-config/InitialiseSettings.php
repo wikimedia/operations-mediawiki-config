@@ -10992,6 +10992,15 @@ return [
 	'commonswiki' => 150,
 ],
 
+// T347628: the none-of-class checker added in 1.48.0-wmf.9 falls back to a
+// SPARQL property-path query on wdqs-internal-main for nearly every value it
+// checks. Instead, we hack this to point at an ID that no constraint uses, which turns it
+// off; constraints of the real type (Q142187155) then find no checker, are
+// reported as not implemented and run nothing
+'wgWBQualityConstraintsNoneOfClassConstraintId' => [
+	'default' => 'disabled',
+],
+
 'wgWBQualityConstraintsFormatCheckerKnownGoodRegexPatterns' => [
 	'default' => [
 		'[1-9]\d*',
