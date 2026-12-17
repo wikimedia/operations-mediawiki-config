@@ -10028,6 +10028,8 @@ return [
 
 'wgWikimediaAntiAbuseVandalismTagInAlphaTest' => [
 	'default' => true,
+	// T449355
+	'metawiki' => false,
 	// T442379
 	'enwiki' => false,
 	// T443815
@@ -10040,6 +10042,8 @@ return [
 
 'wgWikimediaAntiAbuseLinkSpamTagInAlphaTest' => [
 	'default' => true,
+	// T449355
+	'metawiki' => false,
 	// T445709
 	'enwiki' => false,
 	'frwiki' => false,
