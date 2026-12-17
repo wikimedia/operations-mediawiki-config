@@ -11701,7 +11701,7 @@ return [
 			'normalizeFulltextScores' => false,
 			'normalizeMultiClauseScores' => true,
 			'applyLogisticFunction' => true,
-			'useSynonyms' => true,
+			'useSynonyms' => false, // Synonyms are too costly (they run a phrase query)
 			'hasLtrPlugin' => true,
 			'titleMatchBaseUri' => 'https://%s.wikipedia.org/w/api.php',
 		],
@@ -11748,7 +11748,7 @@ return [
 			'entitiesVariableBoost' => true,
 			'normalizeMultiClauseScores' => true,
 			'applyLogisticFunction' => true,
-			'useSynonyms' => true,
+			'useSynonyms' => false, // Synonyms are too costly (they run a phrase query)
 			"synonymsMinScoreThreshold" => 0.25,
 			"weightedTagsMinScoreThreshold" => 0.25,
 			'hasLtrPlugin' => true,
