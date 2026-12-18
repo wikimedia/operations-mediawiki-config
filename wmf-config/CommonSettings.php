@@ -1502,10 +1502,6 @@ if ( $wmgUseTimedMediaHandler ) {
 	$wgEnabledTranscodeSet['144p.mjpeg.mov'] = false;
 	$wgEnabledTranscodeSet['360p.mpeg4.mov'] = true;
 
-	// [T373546] HLS VP9 and JPEG experiments are being disabled in 2024
-	// as iOS 17.4 prefers the WebM tracks and iOS support of the JPEG
-	// is flakier than the non-HLS version now enabled above.
-
 	// Temporarilly disable 1440p and 2160p transcodes:
 	// they're very slow to generate and we need to tune
 	$wgEnabledTranscodeSet['1440p.vp9.webm'] = false;
@@ -1517,9 +1513,7 @@ if ( $wmgUseTimedMediaHandler ) {
 
 	// Chunked videos
 	$wgEnabledTranscodeSet['3x1080p.vp9.mpd'] = true;
-	if ( $wgDBname === 'testwiki' ) {
-		$wgEnabledTranscodeSet['3x1080p.vp9.fmp4.mpd'] = true;
-	}
+	$wgEnabledTranscodeSet['3x1080p.vp9.fmp4.mpd'] = true;
 
 	// tmh1/2 have 12 cores and need lots of shared memory
 	// for ffmpeg, which mmaps large input files
